@@ -336,6 +336,27 @@
     .detail h4 { margin: 0 0 12px; }
     .detail p { color: #aab6c8; line-height: 1.65; font-size: 14px; }
     .detail ul { margin: 14px 0 0; padding-left: 18px; color: #aab6c8; line-height: 1.8; font-size: 13.5px; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .detail-grid div {
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(15, 23, 42, .62);
+    }
+    .detail-grid span {
+      display: block;
+      margin-bottom: 4px;
+      color: #64748b;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .detail-grid strong { color: #dbeafe; font-size: 12.5px; }
     @media (max-width: 1050px) {
       .github-badge { display: none; }
       .brand { min-width: 190px; }
@@ -401,6 +422,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <input id="search" type="search" placeholder="Laboratuvar modülü veya özellik ara..." autocomplete="off" />
         </label>
+        <div class="filters" id="filters" aria-label="Modül kategorileri">
+          <button class="filter active" data-filter="all">Tümü</button>
+          <button class="filter" data-filter="optic">Optik Dedektörler</button>
+          <button class="filter" data-filter="universal">Evrensel / Aerosol</button>
+          <button class="filter" data-filter="mass">Kütle Spektrometrisi</button>
+          <button class="filter" data-filter="selective">Seçici Dedektörler</button>
+        </div>
       </div>
     </section>
     <section class="module-grid" id="modules" aria-label="HPLC modülleri"></section>
@@ -428,14 +456,102 @@
       ec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>'
     };
     const modules = [
-      {id:'uv', title:'UV-Vis / PDA Dedektörleri', badge:'Optik Spektroskopi', category:'optic', icon:'uv', summary:'Kromofor grubu içeren bileşikleri 190–800 nm aralığında Beer-Lambert yasasına göre ölçün ve pik saflığını inceleyin.', tags:['Beer-Lambert','190–800 nm','Pik Saflığı']},
-      {id:'fld', title:'Floresans Dedektörü', badge:'Seçici Optik', category:'optic', icon:'fld', summary:'Eksitasyon ve emisyon spektrumlarını kullanarak fluoresans veren analitleri yüksek hassasiyetle ölçün.', tags:['Eksitasyon & Emisyon','Stokes Kayması','PMT']},
-      {id:'system', title:'HPLC Sistem Mimarisi', badge:'Sistem & Akış', category:'system', icon:'system', summary:'Pompadan dedektöre çözücü akışı, enjeksiyon sistemi ve kolon kimyasını izokratik ve gradyan modlarla inceleyin.', tags:['İzokratik','Gradyan','Ölü Hacim']},
-      {id:'rid', title:'Refraktif İndeks Dedektörü', badge:'Evrensel Algılama', category:'universal', icon:'rid', summary:'Kromofor olmayan bileşikleri kırılma indisi farkıyla ölçün. Şekerler, alkoller, polimerler ve yağ asitleri için temel prensipler.', tags:['Isı Kararlılığı','İzokratik','Δn']},
-      {id:'elsd', title:'ELSD & CAD Dedektörleri', badge:'Aerosol Analizi', category:'universal', icon:'el', summary:'Nebulizasyon, buharlaştırma ve parçacık algılama adımlarını karşılaştırın; gradyan uyumlu evrensel algılama prensibini keşfedin.', tags:['Nebulizasyon','Yüklü Aerosol','Katı Parçacık']},
-      {id:'ms', title:'LC-MS / LC-MS/MS', badge:'Yapısal Analiz', category:'mass', icon:'ms', summary:'ESI/APCI iyonlaşmadan Q1–q2–Q3 geçişlerine kadar moleküler kütle ve yapı fragmantasyonu bilgisini inceleyin.', tags:['m/z','MRM','Ion Suppression']},
-      {id:'ecd', title:'Elektrokimyasal Dedektör', badge:'Seçici Algılama', category:'selective', icon:'ec', summary:'Redoks aktif analitler için amperometrik ve kulometrik hücre prensibini; üç elektrotlu ölçüm mimarisini keşfedin.', tags:['Ag/AgCl','Redoks','Pikosensitivite']},
-      {id:'wizard', title:'Dedektör Seçim Sihirbazı', badge:'Karar Destek', category:'system', icon:'system', summary:'Analit özellikleri, mobil faz ve gereksinimlerinize göre uygun dedektörü belirleyin.', tags:['Analit Tipi','Mobil Faz','Hassasiyet']}
+      {
+        id:'system', title:'HPLC Sistem Mimarisi', badge:'Sistem & Akış', category:'system', icon:'system',
+        summary:'Çözücü rezervuarından atık hattına kadar pompalar, degasser, enjeksiyon sistemi, kolon kimyası ve akış hücresini bütünleşik biçimde inceleyin.',
+        tags:['İzokratik','Gradyan','Ölü Hacim'],
+        metrics:[['Akış hızı','0.1–2.0 mL/dk'],['Basınç','600–1500 bar'],['Kolon','RP-C18 / HILIC']],
+        details:[
+          {title:'Akış Yolu',text:'Mobil faz rezervuarından filtre ve degasser üzerinden yüksek basınçlı pompaya ulaşır; enjektör örneği taşıyıcı akışa verir, kolon analitleri etkileşim farkına göre ayırır ve dedektöre taşır.',bullets:['Rezervuar: çözücü karışımı ve gaz boşaltma','Pompa: damlamayan izokratik veya gradyan akış','Kolon: C18, fenil, HILIC veya normal faz seçimi']},
+          {title:'Elüsyon ve Ayırma',text:'İzokratik elüsyonda bileşim sabittir; gradyan elüsyonda organik çözücü oranı zamanla artar. Kolon verimi partikül boyutu, tortu kalınlığı ve karbon yüküne bağlıdır.',bullets:['Kaplama kalitesi: birikimli pik genişliği','Gradyan gecikmesi: sistem hacmi ve karıştırma','Enjeksiyon hacmi: kolon ölü hacmini aşmamalı']},
+          {title:'Sistem Uyumu',text:'PEEK düşük basınçta ve biyouyumlu uygulamalarda, paslanmaz çelik yüksek basınç ve düzensiz sıcaklıklarda tercih edilir. Tüm akış hattı aynı kimyasal uyumlu olmalıdır.',bullets:['PEEK: düşük ölü hacim, pH ve tuz sınırları','Paslanmaz çelik: yüksek basınç dayanımı','Süzme: 0.22–0.45 µm partikül kontrolü']},
+          {title:'Sorun Giderme',text:'Basınç dalgalanması kabarcık veya pompa segman kaynaklı olabilir; artan basınç çoğunlukla filtre, frit veya kolon tıkanıklığını gösterir.',bullets:['0.22 µm filtre ve uygun gazla degassing','Kılcal hattı PEEK veya uygun grade çelikten seçin','Kalıntı analizi için güçlü çözücüyle kolon durulama']}
+        ]
+      },
+      {
+        id:'uv', title:'UV-Vis / PDA Dedektörleri', badge:'Optik Spektroskopi', category:'optic', icon:'uv',
+        summary:'Kromofor grubu içeren bileşikleri 190–800 nm arasında ölçer; PDA tek enjeksiyonda çok dalga boylu spektrum ve pik saflığı sunar.',
+        tags:['Beer-Lambert','190–800 nm','Pik Saflığı'],
+        metrics:[['Spektral aralık','190–800 nm'],['Dalga boyu hassas.','±1–2 nm'],['Yanıt','Absorbans / AU']],
+        details:[
+          {title:'Işık Yolu',text:'D₂ ve tungsten kaynak ışığı kolimatör, akış hücresi ve difraksiyon ızgarasından geçerek fotodiyot dizisine düşer. PDA’da her dalga boyu eş zamanlı ölçülür.',bullets:['D₂: UV bölgesi, tungsten: görünür bölge','Akış hücresi: 5–10 mm optik yol çoğunlukla','PDA: difraksiyon ızgarası sonrası diyot dizisi']},
+          {title:'Beer-Lambert ve Spektral Geçişler',text:'Absorbans A = εbc ile konsantrasyona doğrusal olarak ilişkilidir. Aromatik sistemlerde π→π* ve heteroatomlu bileşiklerde n→π* geçişleri önemlidir.',bullets:['ε: molar absorpsiyon katsayısı','b: hücre optik yolu, c: konsantrasyon','Çoklu λ taramasında spektral saflık testi']},
+          {title:'Avantajlar ve Sınırlamalar',text:'Geniş uygulama alanı, sağlam doğrusal yanıt ve eş zamanlı tarama sağlar. Kromofor olmayan veya düşük absorpsiyonlu analitlerde duyarlılık sınırlıdır.',bullets:['Avantaj: basit, ekonomik ve doğrulama uyumlu','Sınırlama: baselineda UV-cutoff etkisi','Mobil faz: asetat/formiat, asetonitril/metanol kontrolü']},
+          {title:'Püf Noktaları',text:'Düşük dalga boylarında mobil faz cut-off’a, tampon seçimine ve hücre temizliğine dikkat edilir. Kabarcıklar taban çizgisinde ani bozulma ve negatif tepecik yaratır.',bullets:['Asetonitril ~190, metanol ~205, THF ~212 nm','Formiyum veya asetat tamponları UV’de daha temiz','Hava kabarcığı için back-pressure ve purge']}
+        ]
+      },
+      {
+        id:'fld', title:'Floresans Dedektörü', badge:'Seçici Optik', category:'optic', icon:'fld',
+        summary:'Uyarma ve emisyon dalga boylarıyla analit fluoresansını ölçer; UV-Vis’e göre 100–1000 kat hassas, ancak seçici davranır.',
+        tags:['λex / λem','Stokes Kayması','PMT'],
+        metrics:[['Hassasiyet','ng–pg seviyesi'],['Geometri','Emisyona 90°'],['Detektör','PMT']],
+        details:[
+          {title:'90 Derecelik Işık Yolu',text:'Ksenon lamba uyarma monokromatöründen çıkan ışık akış hücresini aydınlatır; emisyon ışığı 90° açıyla ayrılır ve PMT’ye ulaşır. Bu geometri gelen ışığı azaltır.',bullets:['Xenon: uyarma kaynağı','Eksitasyon/emisyon monokromatörleri','PMT: zayıf emisyon fotonunu yükseltir']},
+          {title:'Floresans Olayı',text:'Analit fotonu soğurur, kısa süre sonra daha düşük enerjili foton yayar. Uyarma ve emisyon arasındaki enerji farkına Stokes kayması denir.',bullets:['Konjuge aromatik, PAH, aflatoksinler','OPA/FMOC türevli aminoasitler','Kuantum verimi sinyal güçlü etki']},
+          {title:'Avantajlar ve Seçicilik',text:'Yüksek hassasiyet ve matriste düşük arka plan sağlar. Ancak yalnızca floresans veren veya türevlendirilebilen analitler için uygundur.',bullets:['100–1000 kat duyarlılık artışı','Kuvvetli seçici kalibrasyon gerektirir','Sönümleme ve ortam etkilerine duyarlı']},
+          {title:'Püf Noktaları',text:'Oksijen floresansı söndürür; sıcaklık ve pH emisyon şiddetini değiştirir. Mobil fazın düşük UV emisyonu ve saf olması gerekir.',bullets:['Degassing ile oxygen quenching azaltma','Sıcaklık kontrollü akış hücresi','Kolon öncesi/sonrası türevlendirme seçimi']}
+        ]
+      },
+      {
+        id:'rid', title:'Refraktif İndeks Dedektörü', badge:'Evrensel Algılama', category:'universal', icon:'rid',
+        summary:'Mobil faz ve analit kırılma indisi farkını sapma ölçümüyle izler; şeker, alkol, polimer ve yağ gibi kromoforsuz bileşikleri algılar.',
+        tags:['Δn','Izokratik','±0.001 °C'],
+        metrics:[['Sıcaklık kararl.','±0.001 °C'],['Kullanım','Izokratik'],['Pik yönü','Pozitif / negatif']],
+        details:[
+          {title:'Deflection Optik Hücresi',text:'Tungsten ışığı maske ve lens ile çift bölmeli hücreye ulaşır. Referans ve örnek bölgesindeki kırılma farkı ışın sapmasına ve fotodiyot yanıtına dönüşür.',bullets:['Referans hücresinde başlangıç mobil fazı','Örnek hücresinde kolon çıkışı','Çift elementli fotodiyot sapmayı izler']},
+          {title:'Sinyal Oluşumu',text:'Analit kırılma indisi ile mobil faz farkı sapma üretir. Analit RI mobil fazdan düşükse negatif, yüksekse pozitif pik görülebilir.',bullets:['Snell yasası ve açı farkı','Çıkış: kırılma indisi sapması','Baselin stabilizasyonu kritik']},
+          {title:'Avantajlar ve Sınırlamalar',text:'Kimyasal yapıya bağımlı kromofor gerektirmez ve birçok evrensel bileşikte uygulanır. Düşük hassasiyet, sıcaklık duyarlılığı ve gradyan uyumsuzluğu vardır.',bullets:['Avantaj: kromoforsuz bileşikleri algılar','Duyarlılık: UV dedektöre göre daha düşük','Gradyan: referans/örnek farkı taban kaydırır']},
+          {title:'Püf Noktaları',text:'Hücreyi ve kolonunu stabilize edin, termal dalgalanmayı en aza indirin ve referans hücresini purge edin. İzokratik elüsyon dışında kullanımda artan taban değişimi beklenir.',bullets:['Kolon fırını ve RID sıcaklık blokları','Stabilizasyon için 30–60 dk bekleme','Referans hücresi purge düzeni']}
+        ]
+      },
+      {
+        id:'elsd', title:'ELSD & CAD Dedektörleri', badge:'Aerosol Analizi', category:'universal', icon:'el',
+        summary:'Mobil faz nebulize edilip buharlaştırılır, geriye kalan katı parçacık ışık saçılımı veya korona yüküyle ölçülür. Gradyan ve kromoforsuz bileşikleri destekler.',
+        tags:['Nebulizasyon','Drift Tube','Yüklü Aerosol'],
+        metrics:[['Gaz','Azot'],['Mobil faz','Uçucu'],['Yanıt','Kütle bağımlı']],
+        details:[
+          {title:'Nebulizasyon ve Buharlaştırma',text:'Azotla mobil faz ince damlacık aerosola dönüşür; drift tüpünde uçucu bileşen buharlaşır ve yarı-uçucu olmayan analit katı partikül bırakır.',bullets:['Nebulizasyon: aerosol boyut dağılımı','Buharlaştırma: mobil fazın uzaklaştırılması','Kısım: ELSD veya CAD algılama bölümü']},
+          {title:'Algılama Mekanizması',text:'ELSD lazer ışığını partiküllerden saçılan ışık olarak ölçer. CAD korona iğnesiyle yüklenen partikülleri elektrometer akımına dönüştürür.',bullets:['ELSD: Mie/Rayleigh saçılma','CAD: korona yükü ve yük toplanması','Her ikisi: kimyasal yapıdan bağımsız kütle yanıtı']},
+          {title:'Kalibrasyon ve Mobil Faz',text:'ELSD üstel eğriler gösterebilir; CAD daha geniş doğrusal dinamik aralık sunar. Fosfat ve sülfat gibi uçucu olmayan tuzlar sistemde tortu oluşturur.',bullets:['ELSD: Y=a·mᵇ','CAD: genelde daha geniş doğrusal aralık','Uçucu tampon: formik/asetik/amonyum asetat']},
+          {title:'Püf Noktaları',text:'Gaz akışı, nebulizasyon sıcaklığı ve drift tüp sıcaklığı ayarları dalgalanmayı doğrudan etkiler. Fosfat, sülfat ve metal iyonlarından kaçınılır.',bullets:['Azot saflığı ve gaz regülasyonu','Partikül büyüklüğü için sıcaklık optimizasyonu','Uçucu olmayan tuzları kesinlikle kullanmayın']}
+        ]
+      },
+      {
+        id:'ms', title:'LC-MS / LC-MS/MS', badge:'Yapısal Analiz', category:'mass', icon:'ms',
+        summary:'İyonlaşma, vakum arayüzü, kütle analizi ve CID fragmentasyon ile molekül ağırlığı ve yapı doğrulama sağlar.',
+        tags:['m/z','SIM / MRM','ESI / APCI'],
+        metrics:[['Akış','0.2–0.5 mL/dk'],['Mod','SIM / MRM'],['Selectivity','Yüksek']],
+        details:[
+          {title:'LC-MS Akış Yolu',text:'LC çıkışı ESI veya APCI kaynağına girer. ESI’de Taylor konisi ve Coulomb patlaması iyon üretir; vakum arayüzü gaz ve çözücü yükünü azaltır.',bullets:['ESI: polar ve iyonlaşabilen bileşikler','APCI: orta polarite ve daha az uçucu','Vakum arayüzü: kılcal, desolvation, lens']},
+          {title:'MS/MS Çalışma Modu',text:'Q1 seçilen öncü iyonu geçirir, q2’de CID ile fragmentasyon üretir ve Q3 hedef ürün iyonunu seçer. MRM yüksek seçicilik ve hassasiyet sağlar.',bullets:['[M+H]+ ve [M-H]- moleküler iyonları','Na, NH4 ve diğer adduct oluşumları','MRM geçişi: öncü iyon→ürün iyonu']},
+          {title:'Metot Kısıtları',text:'İyonizasyon verimi matrikse bağlıdır ve iyon baskılanması olabilir. Uçucu olmayan tuzlar kaynağı kirletir; akış hızı kaynak türüne göre ayarlanmalıdır.',bullets:['ESI için ~0.2–0.5 mL/dk','Matris etkiyi QCs ve iç standartla kontrol edin','Fosfat, sülfat ve SDS kullanmaktan kaçının']},
+          {title:'Püf Noktaları',text:'Kapiler voltajı, sıcaklık, gaz akışı ve fragmentasyon enerjisi analit-yöntem optimizasyonunu belirler. Kalibratör ve iç standartla varyans izlenir.',bullets:['Adduct ve izotop profilini doğrulayın','Düşük matriks etkisi için örnek temizliği','MRM dwell time ve nokta sayısını optimize edin']}
+        ]
+      },
+      {
+        id:'ecd', title:'Elektrokimyasal Dedektör', badge:'Seçici Algılama', category:'selective', icon:'ec',
+        summary:'Redoks aktif bileşikleri üç elektrotlu amperometrik veya kulometrik hücreyle ultra düşük seviyede ölçer; iyon kromatografide iletkenlik de desteklenir.',
+        tags:['Ag/AgCl','Camsı Karbon','Redoks'],
+        metrics:[['Potansiyel','mV ile ayarlı'],['Sinyal','nA–µA'],['Seçicilik','Çok yüksek']],
+        details:[
+          {title:'Üç Elektrotlu Hücre',text:'Çalışma elektrodu analit oksidasyon/indirgemenin gerçekleştiği yüzeydir. Referans elektrot potansiyeli sabitler; karşıt elektrot akım döngüsünü tamamlar.',bullets:['Çalışma: cam karbon, altın veya platin','Referans: Ag/AgCl','Karşıt: akımın tamamlanması']},
+          {title:'Sinyal Oluşumu',text:'Belirli potansiyelde redoks aktif analit elektron alışverişine uğrar. Ölçülen akım Faraday yasasına göre analit miktarıyla ilişkilidir.',bullets:['Amperometrik: akımın zaman profili','Kulometrik: neredeyse eksiksiz elektron toplama','CD: iyonların elektrik iletkenliği']},
+          {title:'Avantajlar ve Uyumluluk',text:'Katekolamin, fenol, vitamin ve bazı ilaçlarda aşırı hassasiyettir. Potansiyel interferans ve elektrot kirlenmesi sistemin doğruluğunu etkileyebilir.',bullets:['Yüksek seçicilik ve piko-femto mol kapasitesi','Matris ve bileşik redoks potansiyeli önemlidir','Mobil faza ve hava ortamına duyarlı']},
+          {title:'Püf Noktaları',text:'Çalışma potansiyeli hydrodynamic voltammogram ile seçilir. Referans elektrot, tampon pH’i ve hücre temizliği doğrulama için kritik tutulur.',bullets:['Düşük dop edilen organiklerin okside olması','Ag/AgCl referansını düzenli test edin','İyon kromatografide suppressor kullanımını değerlendirin']}
+        ]
+      },
+      {
+        id:'wizard', title:'Dedektör Seçim Sihirbazı', badge:'Karar Destek', category:'system', icon:'system',
+        summary:'Analit yapısını, kromofor varlığını, mobil faz sınırlamalarını ve istenen seçiciliği dikkate alarak uygun dedektör ailesini belirleyin.',
+        tags:['Analit Tipi','Mobil Faz','Hassasiyet'],
+        metrics:[['Analit','Yapı / kromofor'],['Mobil faz','İzokratik / gradyan'],['Hedef','Hassasiyet / yapı']],
+        details:[
+          {title:'Karar Akışı',text:'Önce kromofor ve floresans özellikleri, sonra kromatografik mobil fazın uçuculuğu ve tuz içeriği, en sonunda kimyasal yapı doğrulaması ve maliyet değerlendirilir.',bullets:['UV/kromofor: UV-Vis veya PDA','Floresans/yüksek hassasiyet: FLD','İyon veya yapısal kesinlik: MS/MS']},
+          {title:'Mobil Faz Koşulları',text:'Gradyan elüsyon RID ile uyumsuzdur. ELSD/CAD ve MS uçucu tampon gerektirir. UV cut-off düşük dalga boylarında mobil fazı sınırlar.',bullets:['Izokratik evrensel: RID','Gradyan evrensel: ELSD/CAD','Yüksek seçicilik: MS/MS']},
+          {title:'Analit Türüne Göre Kapsam',text:'Şeker ve polimerler için RID/ELSD/CAD; floresanslı ilaçlar ve türevler için FLD; redoks aktif bileşikler için ECD; yapı doğrulama için MS.',bullets:['Kromoforsuz: RID/ELSD/CAD','Ultra hassas: FLD/MS/ECD','Yapısal bilgi: PDA + MS kombinasyonu']},
+          {title:'Son Kontroller',text:'Hassasiyet, doğrusal aralık, gradyan uyumu, veri bütünlüğü ve bakım yükünü birlikte değerlendirin. Tek dedektörle her ihtiyaca cevap vermek mümkün olmayabilir.',bullets:['Sistem dead volume ve akış uyumunu doğrulayın','Pik saflığı için PDA veya MS göz önünde bulundurun','Metot transferinde referans gereksinimlerini kontrol edin']}
+        ]
+      }
     ];
     const tabs = ['Çalışma Prensibi','Neyi, Nasıl Ölçer?','Avantajlar & Uyumluluk','Püf Noktaları'];
 
@@ -456,10 +572,24 @@
     renderCards(modules);
 
     const search = document.getElementById('search');
+    let activeCategory = 'all';
     document.getElementById('focusSearch').addEventListener('click', () => search.focus());
-    search.addEventListener('input', () => {
+    function applyFilters() {
       const q = search.value.toLowerCase().trim();
-      renderCards(modules.filter(m => [m.title, m.badge, m.summary, ...m.tags].join(' ').toLocaleLowerCase('tr').includes(q)));
+      renderCards(modules.filter(m => {
+        const textMatch = [m.title, m.badge, m.summary, ...m.tags].join(' ').toLocaleLowerCase('tr').includes(q);
+        const categoryMatch = activeCategory === 'all' || m.category === activeCategory;
+        return textMatch && categoryMatch;
+      }));
+    }
+    search.addEventListener('input', applyFilters);
+    document.getElementById('filters').addEventListener('click', e => {
+      const button = e.target.closest('[data-filter]');
+      if (!button) return;
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      activeCategory = button.dataset.filter;
+      applyFilters();
     });
 
     document.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => {
@@ -481,22 +611,33 @@
     function schematic(id) {
       const colors = {uv:'#60a5fa', fld:'#c084fc', rid:'#fb7185', el:'#22d3ee', ms:'#a78bfa', ecd:'#34d399', system:'#60a5fa', wizard:'#60a5fa'};
       const c = colors[id] || '#60a5fa';
+      const stages = {
+        system:['Rezervuar','Pompa','Kolon','Dedektör'],
+        uv:['D₂ / W','Kolimatör','Akış Hücresi','PDA Dizisi'],
+        fld:['Xenon','Eksitasyon','Akış Hücresi','PMT @ 90°'],
+        rid:['Tungsten','Çift Hücre','Sapma','Fotodiyot'],
+        el:['LC Çıkışı','Nebulizatör','Drift Tube','Saçılım / CAD'],
+        ms:['LC Çıkışı','ESI / APCI','Q1 · q2 · Q3','İyon Dedektör'],
+        ecd:['Kolon Çıkışı','Çalışma Elektrodu','Referans','Karşıt Elektrot'],
+        wizard:['Analit','Mobil Faz','Hassasiyet','Dedektör']
+      }[id] || ['Giriş','Örnekleme','Akış Hücresi','Algılayıcı'];
       return `<svg viewBox="0 0 760 330" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c}" stop-opacity=".24"/><stop offset="1" stop-color="#1e293b" stop-opacity=".2"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
         <rect x="20" y="54" width="720" height="220" rx="16" fill="url(#g)" stroke="#334155"/>
         <path d="M70 164h620" stroke="${c}" stroke-width="3" stroke-dasharray="9 8"/>
         <circle cx="70" cy="164" r="10" fill="${c}" opacity=".3" filter="url(#gl)"/><circle cx="70" cy="164" r="5" fill="${c}"/>
         <g transform="translate(125 112)">
-          <rect width="100" height="104" rx="12" fill="#111827" stroke="#475569"/><text x="50" y="42" fill="#cbd5e1" text-anchor="middle" font-size="14">Örnekleme</text><path d="M25 69h50" stroke="${c}" stroke-width="4"/>
+          <rect width="100" height="104" rx="12" fill="#111827" stroke="#475569"/><text x="50" y="42" fill="#cbd5e1" text-anchor="middle" font-size="13">${stages[1]}</text><path d="M25 69h50" stroke="${c}" stroke-width="4"/>
         </g>
         <g transform="translate(300 112)">
-          <rect width="140" height="104" rx="12" fill="#111827" stroke="#475569"/><circle cx="70" cy="52" r="25" fill="${c}" opacity=".16"/><circle cx="70" cy="52" r="12" fill="${c}" opacity=".8"/><text x="70" y="92" fill="#cbd5e1" text-anchor="middle" font-size="13">Akış Hücresi</text>
+          <rect width="140" height="104" rx="12" fill="#111827" stroke="#475569"/><circle cx="70" cy="52" r="25" fill="${c}" opacity=".16"/><circle cx="70" cy="52" r="12" fill="${c}" opacity=".8"/><text x="70" y="92" fill="#cbd5e1" text-anchor="middle" font-size="13">${stages[2]}</text>
         </g>
         <g transform="translate(515 112)">
-          <rect width="128" height="104" rx="12" fill="#111827" stroke="#475569"/><path d="M30 52h68M64 28v48" stroke="${c}" stroke-width="3"/><circle cx="64" cy="52" r="13" stroke="${c}" stroke-width="3"/><text x="64" y="92" fill="#cbd5e1" text-anchor="middle" font-size="13">Algılayıcı</text>
+          <rect width="128" height="104" rx="12" fill="#111827" stroke="#475569"/><path d="M30 52h68M64 28v48" stroke="${c}" stroke-width="3"/><circle cx="64" cy="52" r="13" stroke="${c}" stroke-width="3"/><text x="64" y="92" fill="#cbd5e1" text-anchor="middle" font-size="13">${stages[3]}</text>
         </g>
         <path d="M225 164h75M440 164h75" stroke="${c}" stroke-width="3"/>
         <circle cx="690" cy="164" r="5" fill="${c}"/>
+        <text x="70" y="88" fill="${c}" text-anchor="middle" font-size="12">${stages[0]}</text>
       </svg>`;
     }
     function openModal(id) {
@@ -507,14 +648,9 @@
       modal.classList.add('open');
     }
     function renderTab(index, m) {
-      const details = [
-        {title:'İşlem Yolu', text:m.summary, bullets:['Mobil faz geçişinin izlenmesi','Interaktif akış ve sinyal modeli','Hücre/algılayıcı düzeni']},
-        {title:'Ölçüm Mekanizması', text:'Analit sinyali, dedektörün fiziksel ya da optik ölçüm ilkesine göre hesaplanır ve kromatogram tepesine dönüştürülür.', bullets:['Sinyal/sürüklenme ilişkisi','Kalibrasyon yaklaşımı','Analit seçiciliği']},
-        {title:'Avantajlar ve Kısıtlamalar', text:'Dedektör seçimi; analit yapısı, mobil faz uyumu, istenen hassasiyet ve doğrulama ihtiyacına göre yapılmalıdır.', bullets:['Mobil faz uyumluluğu','Doğrusal çalışma aralığı','Operasyonel kısıtlar']},
-        {title:'Laboratuvar Püf Noktaları', text:'Kararlı bir baz çizgisi ve tekrarlanabilir pikler için akış hücresi, sıcaklık, mobil faz ve numune hazırlığına dikkat edilmelidir.', bullets:['Kabarcık ve sızıntı kontrolü','Mobil faz stabilizasyonu','Sorun giderme öncelikleri']}
-      ][index];
+      const details = m.details[index];
       tabContainer.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i===index));
-      tabBody.innerHTML = `<div class="diagram">${schematic(m.id)}</div><div class="detail"><h4>${details.title}</h4><p>${details.text}</p><ul>${details.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+      tabBody.innerHTML = `<div class="diagram">${schematic(m.id)}</div><div class="detail"><h4>${details.title}</h4><p>${details.text}</p><ul>${details.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="detail-grid">${m.metrics.map(metric=>`<div><span>${metric[0]}</span><strong>${metric[1]}</strong></div>`).join('')}</div></div>`;
     }
     tabContainer.addEventListener('click', e => {
       const tab = e.target.closest('[data-tab]');
