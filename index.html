@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dijital Laboratuvar - HPLC Akademi</title>
+  <title>HPLC Rehberi - HPLC Analiz Platformu</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -357,10 +357,110 @@
       letter-spacing: .06em;
     }
     .detail-grid strong { color: #dbeafe; font-size: 12.5px; }
+    .learning-section {
+      margin-top: 54px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(17, 27, 45, .92), rgba(10, 17, 32, .92));
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-heading h2 { margin: 0; font-size: 24px; }
+    .section-heading p { max-width: 620px; margin: 6px 0 0; color: var(--muted); line-height: 1.55; }
+    .section-kicker { color: #78aaff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .tool-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .tool-tab {
+      height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #9fb0c5;
+      background: rgba(15, 23, 42, .7);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tool-tab.active { color: #dbeafe; border-color: rgba(96,165,250,.35); background: rgba(37,99,235,.18); }
+    .calc-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 18px;
+    }
+    .calc-inputs, .calc-output, .workflow-card, .check-grid {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(7, 13, 28, .48);
+    }
+    .calc-inputs { padding: 18px; }
+    .field { display: grid; grid-template-columns: 1fr 128px; align-items: center; gap: 10px; margin: 10px 0; }
+    .field label { color: #aab8ca; font-size: 13px; }
+    .field input, .field select {
+      min-width: 0;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #e5edf8;
+      background: #111827;
+      padding: 0 9px;
+      outline: 0;
+    }
+    .calc-output { padding: 18px; }
+    .formula {
+      margin: 0 0 14px;
+      color: #79aaff;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 13px;
+    }
+    .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .result {
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(15,23,42,.62);
+    }
+    .result span { display: block; color: #7f8da1; font-size: 11px; }
+    .result strong { display: block; margin-top: 7px; color: #e8effa; font-size: 18px; }
+    .check-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); overflow: hidden; }
+    .check-grid div { padding: 16px; border-right: 1px solid var(--line); }
+    .check-grid div:last-child { border-right: 0; }
+    .check-grid span { display: block; color: #7f8da1; font-size: 11px; }
+    .check-grid strong { display: block; margin-top: 7px; color: #dbeafe; font-size: 14px; }
+    .workflow-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .workflow-card { padding: 16px; }
+    .workflow-card h3 { margin: 0 0 9px; font-size: 15px; }
+    .workflow-card p { margin: 0; color: #9aa8bb; line-height: 1.58; font-size: 13px; }
+    .workflow-step {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      color: #bcd3ff;
+      background: rgba(59,130,246,.18);
+      font-size: 12px;
+      font-weight: 800;
+    }
     @media (max-width: 1050px) {
       .github-badge { display: none; }
       .brand { min-width: 190px; }
       .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-layout { grid-template-columns: 1fr; }
+      .workflow-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .check-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .check-grid div:nth-child(2) { border-right: 0; }
+      .check-grid div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 720px) {
       .topbar { height: 64px; }
@@ -375,6 +475,12 @@
       .module-grid { grid-template-columns: 1fr; margin-top: 42px; }
       .card { min-height: 300px; }
       .tab-body { grid-template-columns: 1fr; }
+      .learning-section { padding: 18px 14px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .workflow-grid, .check-grid { grid-template-columns: 1fr; }
+      .check-grid div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .check-grid div:last-child { border-bottom: 0; }
+      .field { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -385,7 +491,7 @@
         <div class="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5l-5 9.2A2.5 2.5 0 0 0 7.2 21h9.6a2.5 2.5 0 0 0 2.2-3.8L14 8V3"/><path d="M7.5 16h9M9.5 12.5h5"/></svg>
         </div>
-        <div class="brand-text">Dijital<br>Laboratuvar</div>
+        <div class="brand-text">HPLC<br>Rehberi</div>
       </div>
       <nav class="nav-links" aria-label="Ana gezinme">
         <button class="nav-link active" data-target="hub">▦ <span>Hub</span></button>
@@ -396,6 +502,8 @@
         <button class="nav-link" data-target="elsd">ϟ <span>ELSD &amp; CAD</span></button>
         <button class="nav-link" data-target="ms">⌁ <span>LC-MS/MS</span></button>
         <button class="nav-link" data-target="ecd">◉ <span>ECD</span></button>
+        <button class="nav-link" data-target="calculators">∑ <span>Hesaplamalar</span></button>
+        <button class="nav-link" data-target="sequence">⚗ <span>Analiz Sekansı</span></button>
       </nav>
       <div class="nav-actions">
         <button class="search-shortcut" id="focusSearch" aria-label="Arama">
@@ -413,10 +521,10 @@
     <section class="hero">
       <div class="eyebrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z"/><path d="m18.5 14 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></svg>
-        HPLC &amp; Dedektör Teknolojileri Platformu
+        HPLC Rehberi · Analiz ve Metot Geliştirme Platformu
       </div>
-      <h1>HPLC Dedektörleri ve Ölçüm Teknolojileri Stüdyosu</h1>
-      <p class="subtitle">HPLC ve dedektör teknolojilerini, optik ve fiziksel ölçüm mekanizmalarını, sinyal oluşumlarını ve laboratuvar püf noktalarını interaktif modüllerle keşfedin.</p>
+      <h1>HPLC Rehberi ve Dedektör Teknolojileri</h1>
+      <p class="subtitle">Sistem mimarisinden dedektör mekanizmalarına, sınanabilir standartlara ve hesaplamalara kadar HPLC analizi için uygulamalı teknik rehber.</p>
       <div class="search-area">
         <label class="search-box" for="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -432,6 +540,44 @@
       </div>
     </section>
     <section class="module-grid" id="modules" aria-label="HPLC modülleri"></section>
+
+    <section class="learning-section" id="calculators">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Interaktif Analiz Araçları</span>
+          <h2>Hesaplamalar ve Sistem Kontrolleri</h2>
+          <p>Metot geliştirme, konsantrasyon hesabı, kalibrasyon doğruluğu ve kromatografi performansını tek ekranda değerlendirin.</p>
+        </div>
+      </div>
+      <div class="tool-tabs" id="toolTabs">
+        <button class="tool-tab active" data-tool="calibration">Kalibrasyon</button>
+        <button class="tool-tab" data-tool="volume">Kolon Hacmi / Akış</button>
+        <button class="tool-tab" data-tool="suitability">Sistem Uygunluğu</button>
+        <button class="tool-tab" data-tool="recovery">Recovery / Std Kontrolü</button>
+      </div>
+      <div id="calculatorPanel"></div>
+    </section>
+
+    <section class="learning-section" id="sequence">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Metot Operasyon Rehberi</span>
+          <h2>Hazırlık, Equilibrate ve Analiz Sekansı</h2>
+          <p>Wet Prime, Purge, Seal Wash, Needle Wash, Equilibrate, ön kontrol ve standart/enjeksiyon sırasını güvenli biçimde planlayın.</p>
+        </div>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card"><span class="workflow-step">1</span><h3>Wet Prime</h3><p>Yeni veya değiştirilmiş mobil faz hattını sıvıyla doldurun; pompa başlığındaki havayı atmak için uygun basınç ve hat çıkışını kullanın.</p></article>
+        <article class="workflow-card"><span class="workflow-step">2</span><h3>Purge / Degas</h3><p>Çözücü hatlarını sistemden geçirerek kabarcık ve çözünmüş gazı çıkarın. Mobil fazları 0.22/0.45 µm’den süzün ve degas edin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">3</span><h3>Seal Wash</h3><p>Pompa contalarını uygun seal wash çözeltisiyle temizleyin. Tuzlu tamponla çalıştıktan sonra pamuklu veya fosfatsız durulama yapın.</p></article>
+        <article class="workflow-card"><span class="workflow-step">4</span><h3>Needle Wash</h3><p>Dış/kalın iğne yıkamasında önce güçlü organik, sonra başlangıç mobil fazı kullanın. Carryover ve iğne çapraz bulaşmasını kontrol edin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">5</span><h3>Equilibrate</h3><p>Kolon ve dedektörü başlangıç koşulunda ≥10 kolon hacmi veya kararlı baz çizgisi elde edilene kadar dengelendirin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">6</span><h3>Sıfır Kontrol / Blank</h3><p>Dolu/kullanıma hazır hale gelen sistemi boş enjeksiyonla başlatın. Baseline sapması, pik yabancı madde ve carryover’ı kontrol edin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">7</span><h3>Ön Kontrol / SST</h3><p>Sistem uyguluğu: STD 1 veya repeatability çözeltisini 5–6 kez enjekte edin. Teori plakası, kuyruklanma, çözünürlük ve RSD değerlerini doğrulayın.</p></article>
+        <article class="workflow-card"><span class="workflow-step">8</span><h3>STD 1 → STD 2</h3><p>Düşükten yükseğe kalibrasyon standartlarını (STD 1, STD 2, …) enjekte edin; sıralamaya blank ve kontrol standardı ekleyin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">9</span><h3>Numune ve Ara Kontrol</h3><p>Numuneleri numune limiti dahil enjekte edin; her 10–20 numune arası ara kontrol/QC enjekte edin ve ardından sona tamamlayıcı analiz yapılabilir.</p></article>
+      </div>
+    </section>
   </main>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -571,6 +717,112 @@
     }
     renderCards(modules);
 
+    const calculatorPanel = document.getElementById('calculatorPanel');
+    function numberValue(id) {
+      return Number(document.getElementById(id)?.value || 0);
+    }
+    function fmt(value, digits = 3) {
+      return Number.isFinite(value) ? value.toLocaleString('tr-TR', {maximumFractionDigits:digits}) : '—';
+    }
+    function renderCalibration() {
+      calculatorPanel.innerHTML = `
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="stock">Ana stok konsantrasyonu (µg/mL)</label><input id="stock" type="number" value="1000" step="0.1"></div>
+          <div class="field"><label for="stockVol">Alınan stok hacmi (mL)</label><input id="stockVol" type="number" value="1" step="0.01"></div>
+          <div class="field"><label for="flaskVol">Nihai balon hacmi (mL)</label><input id="flaskVol" type="number" value="100" step="0.1"></div>
+          <div class="field"><label for="aliquot">Alikota alınan seyreltik (mL)</label><input id="aliquot" type="number" value="10" step="0.1"></div>
+        </div><div class="calc-output">
+          <p class="formula">C₂ = C₁ × V₁ / V₂ &nbsp; | &nbsp; C<sub>örnek</sub> = (A<sub>örnek</sub> − b) / m</p>
+          <div class="result-grid"><div class="result"><span>Nihai seyreltik</span><strong id="diluted">—</strong></div><div class="result"><span>Alikot konsantrasyonu</span><strong id="aliquotResult">—</strong></div><div class="result"><span>Toplam seyreltme</span><strong id="dilutionFactor">—</strong></div><div class="result"><span>Uygulama kontrolü</span><strong id="dilutionCheck">—</strong></div></div>
+        </div></div>`;
+      const update = () => {
+        const stock=numberValue('stock'), v1=numberValue('stockVol'), vf=numberValue('flaskVol'), aliquot=numberValue('aliquot');
+        const diluted = vf>0 ? stock*v1/vf : 0;
+        document.getElementById('diluted').textContent = fmt(diluted)+' µg/mL';
+        document.getElementById('aliquotResult').textContent = aliquot>0 ? fmt(diluted)+' µg/mL' : '—';
+        document.getElementById('dilutionFactor').textContent = vf>0 ? fmt(vf/v1,4)+'×' : '—';
+        document.getElementById('dilutionCheck').textContent = v1>vf ? 'Hacim hatası' : (vf>0 && aliquot>0 ? 'Hesap uygun' : 'Eksik değer');
+      };
+      calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
+    }
+    function renderVolume() {
+      calculatorPanel.innerHTML = `
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="diameter">Kolon iç çapı (mm)</label><input id="diameter" type="number" value="4.6" step="0.1"></div>
+          <div class="field"><label for="length">Kolon uzunluğu (mm)</label><input id="length" type="number" value="150" step="1"></div>
+          <div class="field"><label for="porosity">Boşluk faktörü (ε)</label><input id="porosity" type="number" value="0.68" step="0.01"></div>
+          <div class="field"><label for="flow">Akış hızı (mL/dk)</label><input id="flow" type="number" value="1" step="0.05"></div>
+        </div><div class="calc-output">
+          <p class="formula">V₀ ≈ π × (d/2)² × L × ε &nbsp; | &nbsp; t₀ = V₀ / F &nbsp; | &nbsp; Örnek hacmi = 1–5% × V₀</p>
+          <div class="result-grid"><div class="result"><span>Kolon geometrik hacmi</span><strong id="columnVolume">—</strong></div><div class="result"><span>Ölü hacim</span><strong id="voidVolume">—</strong></div><div class="result"><span>Ölü zaman (t₀)</span><strong id="voidTime">—</strong></div><div class="result"><span>Önerilen örnek hacmi</span><strong id="sampleVolume">—</strong></div></div>
+        </div></div>`;
+      const update=()=>{
+        const d=numberValue('diameter'), l=numberValue('length'), e=numberValue('porosity'), f=numberValue('flow');
+        const geometric=Math.PI*(d/2)*(d/2)*l/1000;
+        const voidVolume=geometric*e;
+        document.getElementById('columnVolume').textContent=fmt(geometric)+' mL';
+        document.getElementById('voidVolume').textContent=fmt(voidVolume)+' mL';
+        document.getElementById('voidTime').textContent=f>0 ? fmt(voidVolume/f,2)+' dk' : '—';
+        document.getElementById('sampleVolume').textContent=voidVolume>0 ? fmt(voidVolume*.01*1000,1)+'–'+fmt(voidVolume*.05*1000,1)+' µL' : '—';
+      };
+      calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
+    }
+    function renderSuitability() {
+      calculatorPanel.innerHTML = `
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="tr">Retansiyon zamanı tR (dk)</label><input id="tr" type="number" value="6.20" step="0.01"></div>
+          <div class="field"><label for="w">Pik taban genişliği w (dk)</label><input id="w" type="number" value="0.42" step="0.01"></div>
+          <div class="field"><label for="a">Ön/arka yarı genişlik a (dk)</label><input id="a" type="number" value="0.18" step="0.01"></div>
+          <div class="field"><label for="b">Sonraki yarı genişlik b (dk)</label><input id="b" type="number" value="0.23" step="0.01"></div>
+          <div class="field"><label for="rs">Çözünürlük Rs</label><input id="rs" type="number" value="2.1" step="0.1"></div>
+          <div class="field"><label for="rsd">Tekrar analiz RSD (%)</label><input id="rsd" type="number" value="0.8" step="0.1"></div>
+        </div><div class="calc-output">
+          <p class="formula">N = 16(tR/w)² &nbsp; | &nbsp; T = (a+b)/(2a) &nbsp; | &nbsp; SST: N ↑, Rs ≥1.5, T 0.8–2.0, RSD ≤2%</p>
+          <div class="check-grid"><div><span>Teorik tabaka</span><strong id="plates">—</strong></div><div><span>Kuyruklanma</span><strong id="tailing">—</strong></div><div><span>Çözünürlük</span><strong id="resolution">—</strong></div><div><span>Tekrarlanabilirlik</span><strong id="repeatability">—</strong></div></div>
+        </div></div>`;
+      const update=()=>{
+        const tr=numberValue('tr'), w=numberValue('w'), a=numberValue('a'), b=numberValue('b'), rs=numberValue('rs'), rsd=numberValue('rsd');
+        const plates=w>0?16*(tr/w)*(tr/w):0;
+        const tail=a>0?(a+b)/(2*a):0;
+        document.getElementById('plates').textContent=fmt(plates,0)+' tabaka';
+        document.getElementById('tailing').textContent=fmt(tail,2)+(tail>=0.8&&tail<=2?' · Uygun':' · Kontrol');
+        document.getElementById('resolution').textContent=fmt(rs,2)+(rs>=1.5?' · Uygun':' · Yetersiz');
+        document.getElementById('repeatability').textContent=fmt(rsd,2)+'% '+(rsd<=2?'· Uygun':'· Kontrol');
+      };
+      calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
+    }
+    function renderRecovery() {
+      calculatorPanel.innerHTML = `
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="measured">Ölçülen sonuç</label><input id="measured" type="number" value="98.4" step="0.1"></div>
+          <div class="field"><label for="theoretical">Beklenen / teorik sonuç</label><input id="theoretical" type="number" value="100" step="0.1"></div>
+          <div class="field"><label for="standard">Kontrol standardı yanıtı</label><input id="standard" type="number" value="101200" step="1"></div>
+          <div class="field"><label for="initial">Referans STD 1 yanıtı</label><input id="initial" type="number" value="100000" step="1"></div>
+        </div><div class="calc-output">
+          <p class="formula">Recovery (%) = Ölçülen / Teorik × 100 &nbsp; | &nbsp; Kontrol sapması (%) = (QC−STD₁) / STD₁ × 100</p>
+          <div class="result-grid"><div class="result"><span>Recovery</span><strong id="recoveryValue">—</strong></div><div class="result"><span>Kontrol standardı sapması</span><strong id="standardDrift">—</strong></div><div class="result"><span>STD 1 kabulü</span><strong id="recoveryCheck">—</strong></div><div class="result"><span>Ara kontrol önerisi</span><strong id="qcAdvice">—</strong></div></div>
+        </div></div>`;
+      const update=()=>{
+        const measured=numberValue('measured'), theoretical=numberValue('theoretical'), standard=numberValue('standard'), initial=numberValue('initial');
+        const recovery=theoretical>0?measured/theoretical*100:0;
+        const drift=initial>0?(standard-initial)/initial*100:0;
+        document.getElementById('recoveryValue').textContent=fmt(recovery,2)+'%';
+        document.getElementById('standardDrift').textContent=(drift>=0?'+' :'')+fmt(drift,2)+'%';
+        document.getElementById('recoveryCheck').textContent=recovery>=98&&recovery<=102?'Uygun aralık':'Kontrol sınırı';
+        document.getElementById('qcAdvice').textContent=Math.abs(drift)<=2?'Ara kontrol izlenebilir':'Sistemi yeniden dengele';
+      };
+      calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
+    }
+    const calculators={calibration:renderCalibration,volume:renderVolume,suitability:renderSuitability,recovery:renderRecovery};
+    document.getElementById('toolTabs').addEventListener('click',e=>{
+      const tab=e.target.closest('[data-tool]');
+      if(!tab)return;
+      document.querySelectorAll('.tool-tab').forEach(b=>b.classList.remove('active'));
+      tab.classList.add('active');
+      calculators[tab.dataset.tool]();
+    });
+    renderCalibration();
+
     const search = document.getElementById('search');
     let activeCategory = 'all';
     document.getElementById('focusSearch').addEventListener('click', () => search.focus());
@@ -596,6 +848,8 @@
       document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
       link.classList.add('active');
       if (link.dataset.target === 'hub') document.getElementById('hub').scrollIntoView();
+      else if (link.dataset.target === 'calculators') document.getElementById('calculators').scrollIntoView();
+      else if (link.dataset.target === 'sequence') document.getElementById('sequence').scrollIntoView();
       else openModal(link.dataset.target);
     }));
 
