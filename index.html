@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Laboratuvar - HPLC Akademi</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #162033;
+      --line: rgba(148, 163, 184, .12);
+      --muted: #94a3b8;
+      --text: #f8fafc;
+      --blue: #6da8ff;
+      --pink: #ff4f92;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 53% 17%, rgba(39, 82, 157, .11), transparent 28%),
+        radial-gradient(circle at 13% 56%, rgba(37, 99, 235, .08), transparent 22%),
+        linear-gradient(180deg, #0c1425 0%, #090f1d 100%);
+    }
+    button, input { font: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 74px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 20, 37, .92);
+      backdrop-filter: blur(18px);
+    }
+    .nav-wrap {
+      max-width: 1540px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 205px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, #3d78ef, #4c50a9);
+      box-shadow: 0 8px 25px rgba(62, 115, 224, .22);
+    }
+    .brand-icon svg { width: 24px; }
+    .brand-text { font-size: 16px; }
+    .nav-links {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      height: 44px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      color: #9aa9bd;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      transition: .2s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #eaf2ff; background: #10182a; }
+    .nav-link svg { width: 16px; height: 16px; }
+    .nav-link:nth-child(3) svg { color: #54a9ff; }
+    .nav-link:nth-child(4) svg { color: #b77cff; }
+    .nav-link:nth-child(5) svg { color: #ef6687; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; margin-left: 2px; }
+    .search-shortcut, .github-badge {
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, .7);
+      color: #cbd5e1;
+    }
+    .search-shortcut { width: 38px; border-radius: 10px; }
+    .search-shortcut svg { width: 18px; }
+    .github-badge {
+      min-width: 116px;
+      grid-auto-flow: column;
+      gap: 8px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .github-badge svg { width: 16px; }
+    main { max-width: 1378px; margin: 0 auto; padding: 64px 20px 80px; }
+    .hero { text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 15px;
+      border: 1px solid rgba(98, 154, 255, .13);
+      border-radius: 12px;
+      color: #79a9ff;
+      background: rgba(35, 64, 128, .22);
+      font-size: 13px;
+    }
+    .eyebrow svg { width: 16px; }
+    h1 {
+      max-width: 760px;
+      margin: 18px auto 14px;
+      font-size: clamp(42px, 4.1vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -3.2px;
+      font-weight: 900;
+    }
+    .subtitle {
+      max-width: 790px;
+      margin: 0 auto;
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .search-area {
+      max-width: 680px;
+      margin: 38px auto 0;
+    }
+    .search-box {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      border: 1px solid rgba(148, 163, 184, .12);
+      border-radius: 12px;
+      background: rgba(27, 38, 62, .82);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+    }
+    .search-box svg { width: 19px; color: #94a3b8; }
+    .search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: #e5edf8;
+      background: transparent;
+      font-size: 13px;
+    }
+    .search-box input::placeholder { color: #718096; }
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .filter {
+      height: 34px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #8f9db1;
+      background: rgba(15, 23, 42, .55);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .filter.active { color: #dbeafe; border-color: rgba(96,165,250,.35); background: rgba(37,99,235,.16); }
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .card {
+      min-height: 324px;
+      padding: 26px 26px 22px;
+      border: 1px solid rgba(148, 163, 184, .10);
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(24, 35, 55, .96), rgba(17, 27, 45, .96));
+      box-shadow: 0 16px 35px rgba(2, 6, 23, .12);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, .26);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, .25);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(96, 165, 250, .10);
+      border-radius: 13px;
+      background: linear-gradient(145deg, #202e49, #172139);
+      color: #63a4ff;
+    }
+    .card:nth-child(3n) .card-icon { color: #fb4e73; background: linear-gradient(145deg, #31233f, #221a31); }
+    .card:nth-child(2) .card-icon { color: #d9a45d; }
+    .card-icon svg { width: 28px; height: 28px; }
+    .badge {
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: #72a7e8;
+      background: rgba(36, 82, 158, .42);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .card:nth-child(3n) .badge { color: #fb79a1; background: rgba(175, 43, 94, .24); }
+    .card h2 { margin: 20px 0 9px; font-size: 20px; letter-spacing: -.5px; }
+    .card p {
+      height: 66px;
+      margin: 0;
+      color: #9aa8bb;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .tags { display: flex; gap: 8px; margin-top: 15px; }
+    .tag {
+      height: 31px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: #c2cede;
+      background: rgba(4, 10, 24, .62);
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    .card-cta {
+      width: 100%;
+      margin-top: 24px;
+      padding-top: 17px;
+      border: 0;
+      border-top: 1px solid rgba(148, 163, 184, .08);
+      display: flex;
+      justify-content: flex-start;
+      color: #4e86ff;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .card-cta span { transition: transform .2s ease; }
+    .card-cta:hover span { transform: translateX(5px); }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(2, 6, 23, .78);
+      backdrop-filter: blur(10px);
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      width: min(1100px, 96vw);
+      max-height: 86vh;
+      overflow: auto;
+      border: 1px solid rgba(148, 163, 184, .16);
+      border-radius: 18px;
+      background: #101827;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
+    }
+    .modal-head {
+      height: 74px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h3 { margin: 0; }
+    .close {
+      width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px;
+      color: #cbd5e1; background: #161f30; cursor: pointer;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+    .tab {
+      height: 38px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 8px;
+      white-space: nowrap;
+      color: #94a3b8;
+      background: transparent;
+      cursor: pointer;
+    }
+    .tab.active { color: #dbeafe; background: rgba(59,130,246,.15); }
+    .tab-body { display: grid; grid-template-columns: 1.25fr .75fr; gap: 20px; padding: 24px; }
+    .diagram, .detail {
+      min-height: 330px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(7, 13, 28, .42);
+    }
+    .diagram { display: grid; place-items: center; padding: 18px; }
+    .diagram svg { width: 100%; max-height: 290px; }
+    .detail { padding: 22px; }
+    .detail h4 { margin: 0 0 12px; }
+    .detail p { color: #aab6c8; line-height: 1.65; font-size: 14px; }
+    .detail ul { margin: 14px 0 0; padding-left: 18px; color: #aab6c8; line-height: 1.8; font-size: 13.5px; }
+    @media (max-width: 1050px) {
+      .github-badge { display: none; }
+      .brand { min-width: 190px; }
+      .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .topbar { height: 64px; }
+      .nav-wrap { padding: 0 12px; }
+      .brand { min-width: 174px; }
+      .brand-icon { width: 40px; height: 40px; }
+      .brand-text { font-size: 13px; }
+      .nav-actions { display: none; }
+      main { padding: 42px 14px 60px; }
+      h1 { font-size: 42px; letter-spacing: -2.3px; }
+      .subtitle { font-size: 14px; }
+      .module-grid { grid-template-columns: 1fr; margin-top: 42px; }
+      .card { min-height: 300px; }
+      .tab-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5l-5 9.2A2.5 2.5 0 0 0 7.2 21h9.6a2.5 2.5 0 0 0 2.2-3.8L14 8V3"/><path d="M7.5 16h9M9.5 12.5h5"/></svg>
+        </div>
+        <div class="brand-text">Dijital<br>Laboratuvar</div>
+      </div>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <button class="nav-link active" data-target="hub">▦ <span>Hub</span></button>
+        <button class="nav-link" data-target="system">≋ <span>Sistem Mimarisi</span></button>
+        <button class="nav-link" data-target="uv">☀ <span>UV-Vis &amp; PDA</span></button>
+        <button class="nav-link" data-target="fld">✣ <span>Floresans</span></button>
+        <button class="nav-link" data-target="rid">♨ <span>RID</span></button>
+        <button class="nav-link" data-target="elsd">ϟ <span>ELSD &amp; CAD</span></button>
+        <button class="nav-link" data-target="ms">⌁ <span>LC-MS/MS</span></button>
+        <button class="nav-link" data-target="ecd">◉ <span>ECD</span></button>
+      </nav>
+      <div class="nav-actions">
+        <button class="search-shortcut" id="focusSearch" aria-label="Arama">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <div class="github-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 7.01c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.57c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <span>@mert-can-baybekman</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="hub">
+    <section class="hero">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z"/><path d="m18.5 14 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></svg>
+        HPLC &amp; Dedektör Teknolojileri Platformu
+      </div>
+      <h1>HPLC Dedektörleri ve Ölçüm Teknolojileri Stüdyosu</h1>
+      <p class="subtitle">HPLC ve dedektör teknolojilerini, optik ve fiziksel ölçüm mekanizmalarını, sinyal oluşumlarını ve laboratuvar püf noktalarını interaktif modüllerle keşfedin.</p>
+      <div class="search-area">
+        <label class="search-box" for="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Laboratuvar modülü veya özellik ara..." autocomplete="off" />
+        </label>
+      </div>
+    </section>
+    <section class="module-grid" id="modules" aria-label="HPLC modülleri"></section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="close" id="closeModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="tab-body" id="tabBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const icons = {
+      uv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+      fld: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M19 5l-3.5 3.5M8.5 15.5 5 19"/></svg>',
+      system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="8" width="5" height="8" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/><path d="M8 12h2M15 12h2"/></svg>',
+      rid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12h20M4 12c3-5 6-5 9 0s6 5 8 0"/><circle cx="12" cy="12" r="8"/></svg>',
+      ms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17h3l2-10 4 14 3-11 2 7h4"/><path d="M3 20h18"/></svg>',
+      el: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 6 13h6l-1 9 7-12h-6l1-8Z"/></svg>',
+      ec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>'
+    };
+    const modules = [
+      {id:'uv', title:'UV-Vis / PDA Dedektörleri', badge:'Optik Spektroskopi', category:'optic', icon:'uv', summary:'Kromofor grubu içeren bileşikleri 190–800 nm aralığında Beer-Lambert yasasına göre ölçün ve pik saflığını inceleyin.', tags:['Beer-Lambert','190–800 nm','Pik Saflığı']},
+      {id:'fld', title:'Floresans Dedektörü', badge:'Seçici Optik', category:'optic', icon:'fld', summary:'Eksitasyon ve emisyon spektrumlarını kullanarak fluoresans veren analitleri yüksek hassasiyetle ölçün.', tags:['Eksitasyon & Emisyon','Stokes Kayması','PMT']},
+      {id:'system', title:'HPLC Sistem Mimarisi', badge:'Sistem & Akış', category:'system', icon:'system', summary:'Pompadan dedektöre çözücü akışı, enjeksiyon sistemi ve kolon kimyasını izokratik ve gradyan modlarla inceleyin.', tags:['İzokratik','Gradyan','Ölü Hacim']},
+      {id:'rid', title:'Refraktif İndeks Dedektörü', badge:'Evrensel Algılama', category:'universal', icon:'rid', summary:'Kromofor olmayan bileşikleri kırılma indisi farkıyla ölçün. Şekerler, alkoller, polimerler ve yağ asitleri için temel prensipler.', tags:['Isı Kararlılığı','İzokratik','Δn']},
+      {id:'elsd', title:'ELSD & CAD Dedektörleri', badge:'Aerosol Analizi', category:'universal', icon:'el', summary:'Nebulizasyon, buharlaştırma ve parçacık algılama adımlarını karşılaştırın; gradyan uyumlu evrensel algılama prensibini keşfedin.', tags:['Nebulizasyon','Yüklü Aerosol','Katı Parçacık']},
+      {id:'ms', title:'LC-MS / LC-MS/MS', badge:'Yapısal Analiz', category:'mass', icon:'ms', summary:'ESI/APCI iyonlaşmadan Q1–q2–Q3 geçişlerine kadar moleküler kütle ve yapı fragmantasyonu bilgisini inceleyin.', tags:['m/z','MRM','Ion Suppression']},
+      {id:'ecd', title:'Elektrokimyasal Dedektör', badge:'Seçici Algılama', category:'selective', icon:'ec', summary:'Redoks aktif analitler için amperometrik ve kulometrik hücre prensibini; üç elektrotlu ölçüm mimarisini keşfedin.', tags:['Ag/AgCl','Redoks','Pikosensitivite']},
+      {id:'wizard', title:'Dedektör Seçim Sihirbazı', badge:'Karar Destek', category:'system', icon:'system', summary:'Analit özellikleri, mobil faz ve gereksinimlerinize göre uygun dedektörü belirleyin.', tags:['Analit Tipi','Mobil Faz','Hassasiyet']}
+    ];
+    const tabs = ['Çalışma Prensibi','Neyi, Nasıl Ölçer?','Avantajlar & Uyumluluk','Püf Noktaları'];
+
+    const grid = document.getElementById('modules');
+    function renderCards(list) {
+      grid.innerHTML = list.map(m => `
+        <article class="card" data-category="${m.category}" data-id="${m.id}">
+          <div class="card-top">
+            <div class="card-icon">${icons[m.icon]}</div>
+            <span class="badge">${m.badge}</span>
+          </div>
+          <h2>${m.title}</h2>
+          <p>${m.summary}</p>
+          <div class="tags">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <button class="card-cta" data-open="${m.id}">Modülü İncele <span>&nbsp;→</span></button>
+        </article>`).join('');
+    }
+    renderCards(modules);
+
+    const search = document.getElementById('search');
+    document.getElementById('focusSearch').addEventListener('click', () => search.focus());
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase().trim();
+      renderCards(modules.filter(m => [m.title, m.badge, m.summary, ...m.tags].join(' ').toLocaleLowerCase('tr').includes(q)));
+    });
+
+    document.querySelectorAll('.nav-link').forEach((link) => link.addEventListener('click', () => {
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      if (link.dataset.target === 'hub') document.getElementById('hub').scrollIntoView();
+      else openModal(link.dataset.target);
+    }));
+
+    grid.addEventListener('click', e => {
+      const button = e.target.closest('[data-open]');
+      if (button) openModal(button.dataset.open);
+    });
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const tabContainer = document.getElementById('tabs');
+    const tabBody = document.getElementById('tabBody');
+    function schematic(id) {
+      const colors = {uv:'#60a5fa', fld:'#c084fc', rid:'#fb7185', el:'#22d3ee', ms:'#a78bfa', ecd:'#34d399', system:'#60a5fa', wizard:'#60a5fa'};
+      const c = colors[id] || '#60a5fa';
+      return `<svg viewBox="0 0 760 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c}" stop-opacity=".24"/><stop offset="1" stop-color="#1e293b" stop-opacity=".2"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
+        <rect x="20" y="54" width="720" height="220" rx="16" fill="url(#g)" stroke="#334155"/>
+        <path d="M70 164h620" stroke="${c}" stroke-width="3" stroke-dasharray="9 8"/>
+        <circle cx="70" cy="164" r="10" fill="${c}" opacity=".3" filter="url(#gl)"/><circle cx="70" cy="164" r="5" fill="${c}"/>
+        <g transform="translate(125 112)">
+          <rect width="100" height="104" rx="12" fill="#111827" stroke="#475569"/><text x="50" y="42" fill="#cbd5e1" text-anchor="middle" font-size="14">Örnekleme</text><path d="M25 69h50" stroke="${c}" stroke-width="4"/>
+        </g>
+        <g transform="translate(300 112)">
+          <rect width="140" height="104" rx="12" fill="#111827" stroke="#475569"/><circle cx="70" cy="52" r="25" fill="${c}" opacity=".16"/><circle cx="70" cy="52" r="12" fill="${c}" opacity=".8"/><text x="70" y="92" fill="#cbd5e1" text-anchor="middle" font-size="13">Akış Hücresi</text>
+        </g>
+        <g transform="translate(515 112)">
+          <rect width="128" height="104" rx="12" fill="#111827" stroke="#475569"/><path d="M30 52h68M64 28v48" stroke="${c}" stroke-width="3"/><circle cx="64" cy="52" r="13" stroke="${c}" stroke-width="3"/><text x="64" y="92" fill="#cbd5e1" text-anchor="middle" font-size="13">Algılayıcı</text>
+        </g>
+        <path d="M225 164h75M440 164h75" stroke="${c}" stroke-width="3"/>
+        <circle cx="690" cy="164" r="5" fill="${c}"/>
+      </svg>`;
+    }
+    function openModal(id) {
+      const m = modules.find(x => x.id === id) || modules[0];
+      modalTitle.textContent = m.title;
+      tabContainer.innerHTML = tabs.map((t,i) => `<button class="tab ${i===0?'active':''}" data-tab="${i}">${t}</button>`).join('');
+      renderTab(0, m);
+      modal.classList.add('open');
+    }
+    function renderTab(index, m) {
+      const details = [
+        {title:'İşlem Yolu', text:m.summary, bullets:['Mobil faz geçişinin izlenmesi','Interaktif akış ve sinyal modeli','Hücre/algılayıcı düzeni']},
+        {title:'Ölçüm Mekanizması', text:'Analit sinyali, dedektörün fiziksel ya da optik ölçüm ilkesine göre hesaplanır ve kromatogram tepesine dönüştürülür.', bullets:['Sinyal/sürüklenme ilişkisi','Kalibrasyon yaklaşımı','Analit seçiciliği']},
+        {title:'Avantajlar ve Kısıtlamalar', text:'Dedektör seçimi; analit yapısı, mobil faz uyumu, istenen hassasiyet ve doğrulama ihtiyacına göre yapılmalıdır.', bullets:['Mobil faz uyumluluğu','Doğrusal çalışma aralığı','Operasyonel kısıtlar']},
+        {title:'Laboratuvar Püf Noktaları', text:'Kararlı bir baz çizgisi ve tekrarlanabilir pikler için akış hücresi, sıcaklık, mobil faz ve numune hazırlığına dikkat edilmelidir.', bullets:['Kabarcık ve sızıntı kontrolü','Mobil faz stabilizasyonu','Sorun giderme öncelikleri']}
+      ][index];
+      tabContainer.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i===index));
+      tabBody.innerHTML = `<div class="diagram">${schematic(m.id)}</div><div class="detail"><h4>${details.title}</h4><p>${details.text}</p><ul>${details.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+    }
+    tabContainer.addEventListener('click', e => {
+      const tab = e.target.closest('[data-tab]');
+      if (!tab) return;
+      const m = modules.find(x => x.title === modalTitle.textContent) || modules[0];
+      renderTab(Number(tab.dataset.tab), m);
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search.focus(); }
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
