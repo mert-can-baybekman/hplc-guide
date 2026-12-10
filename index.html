@@ -452,6 +452,59 @@
       font-size: 12px;
       font-weight: 800;
     }
+    .precheck-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+    .precheck-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #aab8ca;
+      background: rgba(15,23,42,.62);
+      font-size: 12px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .precheck-item input { accent-color: #3b82f6; margin-top: 2px; }
+    .recommendation {
+      padding: 18px;
+      border: 1px solid rgba(96,165,250,.22);
+      border-radius: 12px;
+      background: rgba(37,99,235,.08);
+    }
+    .recommendation h3 { margin: 0 0 8px; color: #dbeafe; }
+    .recommendation p, .recommendation li { color: #aab8ca; line-height: 1.65; font-size: 13px; }
+    .recommendation ul { padding-left: 18px; }
+    .dev-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .standard-table, .trouble-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #aab8ca;
+      font-size: 13px;
+    }
+    .standard-table th, .standard-table td, .trouble-table th, .trouble-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .standard-table th, .trouble-table th { color: #dbeafe; font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    .notice {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-left: 3px solid #eab308;
+      border-radius: 0 9px 9px 0;
+      color: #cbd5e1;
+      background: rgba(234,179,8,.08);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .source-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .source-links a { color: #8db7ff; font-size: 12px; text-decoration: none; }
+    .source-links a:hover { text-decoration: underline; }
     @media (max-width: 1050px) {
       .github-badge { display: none; }
       .brand { min-width: 190px; }
@@ -478,6 +531,8 @@
       .learning-section { padding: 18px 14px; }
       .section-heading { align-items: start; flex-direction: column; }
       .workflow-grid, .check-grid { grid-template-columns: 1fr; }
+      .precheck-list { grid-template-columns: 1fr; }
+      .dev-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .check-grid div { border-right: 0; border-bottom: 1px solid var(--line); }
       .check-grid div:last-child { border-bottom: 0; }
       .field { grid-template-columns: 1fr; }
@@ -504,6 +559,9 @@
         <button class="nav-link" data-target="ecd">◉ <span>ECD</span></button>
         <button class="nav-link" data-target="calculators">∑ <span>Hesaplamalar</span></button>
         <button class="nav-link" data-target="sequence">⚗ <span>Analiz Sekansı</span></button>
+        <button class="nav-link" data-target="method-design">⌖ <span>Kolon &amp; Metot</span></button>
+        <button class="nav-link" data-target="standards">✓ <span>Standart &amp; SST</span></button>
+        <button class="nav-link" data-target="troubleshooting">⌕ <span>Sorun Giderme</span></button>
       </nav>
       <div class="nav-actions">
         <button class="search-shortcut" id="focusSearch" aria-label="Arama">
@@ -552,6 +610,9 @@
       <div class="tool-tabs" id="toolTabs">
         <button class="tool-tab active" data-tool="calibration">Kalibrasyon</button>
         <button class="tool-tab" data-tool="volume">Kolon Hacmi / Akış</button>
+        <button class="tool-tab" data-tool="transfer">Kolon Transferi / Gradyan</button>
+        <button class="tool-tab" data-tool="ionization">pKa / İyonlaşma</button>
+        <button class="tool-tab" data-tool="separation">Ayırım Teorisi</button>
         <button class="tool-tab" data-tool="suitability">Sistem Uygunluğu</button>
         <button class="tool-tab" data-tool="recovery">Recovery / Std Kontrolü</button>
       </div>
@@ -569,13 +630,117 @@
       <div class="workflow-grid">
         <article class="workflow-card"><span class="workflow-step">1</span><h3>Wet Prime</h3><p>Yeni veya değiştirilmiş mobil faz hattını sıvıyla doldurun; pompa başlığındaki havayı atmak için uygun basınç ve hat çıkışını kullanın.</p></article>
         <article class="workflow-card"><span class="workflow-step">2</span><h3>Purge / Degas</h3><p>Çözücü hatlarını sistemden geçirerek kabarcık ve çözünmüş gazı çıkarın. Mobil fazları 0.22/0.45 µm’den süzün ve degas edin.</p></article>
-        <article class="workflow-card"><span class="workflow-step">3</span><h3>Seal Wash</h3><p>Pompa contalarını uygun seal wash çözeltisiyle temizleyin. Tuzlu tamponla çalıştıktan sonra pamuklu veya fosfatsız durulama yapın.</p></article>
+        <article class="workflow-card"><span class="workflow-step">3</span><h3>Seal Wash</h3><p>Pompa piston contalarını üreticinin önerdiği seal-wash çözeltisiyle yıkayın. Tuzlu tampon veya uçucu olmayan tuz kullanıldıysa uygun su içeren yıkamayla kristal birikimini önleyin.</p></article>
         <article class="workflow-card"><span class="workflow-step">4</span><h3>Needle Wash</h3><p>Dış/kalın iğne yıkamasında önce güçlü organik, sonra başlangıç mobil fazı kullanın. Carryover ve iğne çapraz bulaşmasını kontrol edin.</p></article>
-        <article class="workflow-card"><span class="workflow-step">5</span><h3>Equilibrate</h3><p>Kolon ve dedektörü başlangıç koşulunda ≥10 kolon hacmi veya kararlı baz çizgisi elde edilene kadar dengelendirin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">5</span><h3>Equilibrate</h3><p>Kolon ve dedektörü başlangıç koşulunda dengeleyin; 5–10 kolon hacmi yalnızca yaklaşık bir başlangıç tahminidir. Esas ölçüt, kararlı baz çizgisi ve metot/SOP kriteridir.</p></article>
         <article class="workflow-card"><span class="workflow-step">6</span><h3>Sıfır Kontrol / Blank</h3><p>Dolu/kullanıma hazır hale gelen sistemi boş enjeksiyonla başlatın. Baseline sapması, pik yabancı madde ve carryover’ı kontrol edin.</p></article>
-        <article class="workflow-card"><span class="workflow-step">7</span><h3>Ön Kontrol / SST</h3><p>Sistem uyguluğu: STD 1 veya repeatability çözeltisini 5–6 kez enjekte edin. Teori plakası, kuyruklanma, çözünürlük ve RSD değerlerini doğrulayın.</p></article>
-        <article class="workflow-card"><span class="workflow-step">8</span><h3>STD 1 → STD 2</h3><p>Düşükten yükseğe kalibrasyon standartlarını (STD 1, STD 2, …) enjekte edin; sıralamaya blank ve kontrol standardı ekleyin.</p></article>
-        <article class="workflow-card"><span class="workflow-step">9</span><h3>Numune ve Ara Kontrol</h3><p>Numuneleri numune limiti dahil enjekte edin; her 10–20 numune arası ara kontrol/QC enjekte edin ve ardından sona tamamlayıcı analiz yapılabilir.</p></article>
+        <article class="workflow-card"><span class="workflow-step">7</span><h3>Ön Kontrol / SST</h3><p>Metodun belirlediği SST çözeltisi ve enjeksiyon sayısını kullanın. RSD, N, T ve kritik çift Rs değerlerini geçerli spesifikasyonlarla karşılaştırın; “SST geçti” sonucu kayda alınır.</p></article>
+        <article class="workflow-card"><span class="workflow-step">8</span><h3>Kalibrasyon STD 1…n</h3><p>Blank, standart düzeyleri ve bağımsız QC’yi valide edilmiş sırada enjekte edin. Düşükten yükseğe sıra ve replikat sayısı metoda göre belirlenir; eğim, kesişim ve kalıntıları gözden geçirin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">9</span><h3>Numune ve Bracketing QC</h3><p>Önceden tanımlı numune bloğuna ara kontrol/QC yerleştirin. QC başarısızsa ilgili blok için SOP’deki etki değerlendirmesi ve yeniden analiz kurallarını uygulayın.</p></article>
+      </div>
+      <div class="section-heading" style="margin-top:30px">
+        <div><span class="section-kicker">Run öncesi</span><h2>Ön Kontrol Listesi</h2><p>İşaretleme tarayıcıda geçicidir; cihaz kayıt sistemi veya GMP dokümantasyonu değildir.</p></div>
+      </div>
+      <div class="precheck-list" id="precheckList">
+        <label class="precheck-item"><input type="checkbox"> Doğru cihaz, kolon ID/lot, akış yönü ve kolon kullanım geçmişi kontrol edildi.</label>
+        <label class="precheck-item"><input type="checkbox"> Mobil faz kimliği, oranı, pH’ı, filtrasyonu ve son kullanım/kararlılığı doğrulandı.</label>
+        <label class="precheck-item"><input type="checkbox"> Şişeler yeterli; solvent hatları doğru; atık kabı kapasitesi ve bağlantısı uygun.</label>
+        <label class="precheck-item"><input type="checkbox"> Sızıntı, fitting, pompa purge, basınç limiti ve pompa akış durumu kontrol edildi.</label>
+        <label class="precheck-item"><input type="checkbox"> Seal wash/needle wash çözeltileri ve autosampler yıkama metodu uygun.</label>
+        <label class="precheck-item"><input type="checkbox"> Dedektör lambası, dalga boyu/kanal, sıcaklık ve sinyal toplama metodu doğrulandı.</label>
+        <label class="precheck-item"><input type="checkbox"> Blank, standartlar ve QC doğru kimlik/konsantrasyonla hazırlandı; çözünürlük ve stabilite kontrol edildi.</label>
+        <label class="precheck-item"><input type="checkbox"> Numune sırası, vial konumları, enjeksiyon hacmi, needle wash ve sonuç hesaplama seti kontrol edildi.</label>
+      </div>
+      <div class="notice" id="precheckProgress" aria-live="polite">Ön kontrol: 0 / 8 tamamlandı.</div>
+    </section>
+
+    <section class="learning-section" id="method-design">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Metot Geliştirme ve Kolon Kimyası</span>
+          <h2>Kolon Seçim Asistanı</h2>
+          <p>Analit özelliklerini ve analiz hedefini belirleyin. Öneriler başlangıç taraması içindir; gerçek seçim deneysel doğrulama ve kolon üreticisinin şartlarını gerektirir.</p>
+        </div>
+      </div>
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <div class="field"><label for="analyteType">Analit sınıfı</label><select id="analyteType"><option value="neutral">Nötr / orta polar</option><option value="acid">Asidik</option><option value="base">Bazik / amin</option><option value="polar">Çok polar / hidrofilik</option><option value="protein">Peptit / protein</option><option value="polymer">Polimer / boyut dağılımı</option><option value="ionic">İyonik analit</option></select></div>
+          <div class="field"><label for="separationMode">Ayrım modu / kolon ailesi</label><select id="separationMode"><option value="auto">Analit özelliklerine göre öner</option><option value="rp">Ters faz (RP)</option><option value="np">Normal faz</option><option value="hilic">HILIC</option><option value="hic">Hidrofobik etkileşim (HIC)</option><option value="ion">İyon değişim / iyon çifti</option><option value="sec">SEC / GPC / GFC</option><option value="chiral">Kiral ayırım</option></select></div>
+          <div class="field"><label for="analyteMw">Molekül ağırlığı (Da)</label><input id="analyteMw" type="number" value="350" min="1"></div>
+          <div class="field"><label for="analytePka">pKa (varsa)</label><input id="analytePka" type="number" value="7" step="0.1"></div>
+          <div class="field"><label for="methodGoal">Öncelikli hedef</label><select id="methodGoal"><option value="resolution">Kritik pik ayrımı</option><option value="speed">Kısa analiz süresi</option><option value="sensitivity">Düşük miktar / hassasiyet</option><option value="ms">LC-MS uyumu</option></select></div>
+          <div class="field"><label for="sampleType">Numune matriksi</label><select id="sampleType"><option value="simple">Basit çözelti</option><option value="biological">Biyolojik matriks</option><option value="formulation">Farmasötik formülasyon</option><option value="food">Gıda / doğal ürün</option></select></div>
+          <div class="field"><label for="msCompatible">LC-MS mobil fazı gerekli mi?</label><select id="msCompatible"><option value="no">Hayır / UV veya FLD</option><option value="yes">Evet / MS uyumlu</option></select></div>
+        </div>
+        <div class="recommendation" id="columnRecommendation" aria-live="polite"></div>
+      </div>
+      <div class="section-heading" style="margin-top:30px">
+        <div><span class="section-kicker">Geliştirme döngüsü</span><h2>Analitik Metot Geliştirme</h2></div>
+      </div>
+      <div class="dev-steps">
+        <article class="workflow-card"><span class="workflow-step">01</span><h3>Hedefi tanımla</h3><p>Analit, safsızlıklar, raporlama aralığı, numune matriksi, dedektör ihtiyacı ve kritik çiftleri yazılı hale getir.</p></article>
+        <article class="workflow-card"><span class="workflow-step">02</span><h3>Örnek hazırlama</h3><p>Çözünürlük, filtrasyon/çöktürme, seyreltme, ekstraksiyon geri kazanımı ve numune kararlılığını değerlendir.</p></article>
+        <article class="workflow-card"><span class="workflow-step">03</span><h3>İlk kolon taraması</h3><p>RP için C18/C8/phenyl; polar için HILIC; iyonik tür için iyon değişim; büyüklük ayrımı için SEC ailesini karşılaştır.</p></article>
+        <article class="workflow-card"><span class="workflow-step">04</span><h3>pH ve seçicilik</h3><p>İyonlaşma, pKa, tampon türü ve pH ile k′/α değişimini tarayın. Kolonun pH ve solvent toleransına uyun.</p></article>
+        <article class="workflow-card"><span class="workflow-step">05</span><h3>Elüsyon optimizasyonu</h3><p>Uygun izokratik bileşimi veya gradyan başlangıç/yüzde, süre ve bekletme adımlarını çözünürlük ile süre arasında dengeleyin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">06</span><h3>Sıcaklık / akış / yük</h3><p>Van Deemter boyunca akışı, kolon sıcaklığını, enjeksiyon hacmini ve örnek çözücüsünün başlangıç mobil fazıyla uyumunu optimize edin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">07</span><h3>Robustluk / DoE</h3><p>Kritik parametreleri kontrollü küçük değişimlerle sınayın; pH, organik oranı, sıcaklık, akış ve gradyan kararlılığını izleyin.</p></article>
+        <article class="workflow-card"><span class="workflow-step">08</span><h3>Kontrol ve doğrulama</h3><p>SST, özgüllük, doğruluk, kesinlik, doğrusallık/aralık, LOD/LOQ gerekliliği ve raporlama kurallarını protokole göre doğrula.</p></article>
+      </div>
+      <div class="notice">Kolon partikül boyutu küçüldükçe verim artabilir; buna karşılık basınç genellikle yükselir. Gözenek boyutu, ligand, karbon yükü, silika saflığı ve end-capping analit erişimini, adsorpsiyon ve pik şeklini etkiler. pH/çözücü uyumluluğu kolonun üretici spesifikasyonundan doğrulanmalıdır.</div>
+    </section>
+
+    <section class="learning-section" id="standards">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Kalite Kontrol ve Regülasyon</span>
+          <h2>Sistem Uygunluğu ve Standart Uyumu</h2>
+          <p>SST, ölçüm sisteminin tanımlı metot amacına uygun çalıştığını gösterir; tek başına metot validasyonu değildir.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="standard-table">
+          <thead><tr><th>Çerçeve</th><th>Neyi kapsar?</th><th>Pratik uygulama</th></tr></thead>
+          <tbody>
+            <tr><td>USP &lt;621&gt; / ilgili farmakope</td><td>Kromatografik prosedür ve monografa özgü SST beklentileri</td><td>Önce monograf koşulları ve revizyonu; N, T, Rs, tekrarlanabilirlik sınırları metot/monograf ne diyorsa odur.</td></tr>
+            <tr><td>ICH Q2(R2)</td><td>Analitik prosedür validasyon karakteristikleri ve amaca uygunluk</td><td>Özgüllük, doğruluk, kesinlik, aralık/doğrusallık ve gerektiğinde tespit/tayin sınırları için plan/protokol.</td></tr>
+            <tr><td>ICH Q14</td><td>Bilgi ve risk temelli metot geliştirme, kontrol stratejisi ve yaşam döngüsü</td><td>Analitik hedef profil, kritik parametre, SST ve robustluk yaklaşımını geliştirme sırasında kur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice"><strong>Önemli:</strong> N ≥ 2000, Rs ≥ 1.5, T ≤ 2.0, RSD ≤ 2% gibi değerler yaygın örnek hedefler olabilir; ancak her yöntem, analit, dedektör ve mevzuat için geçerli evrensel kabul ölçütleri değildir. Nihai kriterler geçerli monograf, valide metot, protokol, SOP ve kullanım amacına göre önceden tanımlanmalıdır. Bu sayfadaki hesaplayıcılar uygunluk kararı veya GMP kaydı yerine geçmez.</div>
+      <div class="source-links">
+        <a href="https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130_ErrorCorrection_2025.pdf" target="_blank" rel="noopener">ICH Q2(R2) — Validasyon rehberi ↗</a>
+        <a href="https://database.ich.org/sites/default/files/ICH_Q14_Guideline_2023_1130_ErrorCorrection_2025.pdf" target="_blank" rel="noopener">ICH Q14 — Metot geliştirme ↗</a>
+        <a href="https://ich.org/page/quality-guidelines" target="_blank" rel="noopener">ICH kalite rehberleri ↗</a>
+      </div>
+    </section>
+
+    <section class="learning-section" id="troubleshooting">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Pratik Arıza Analizi</span>
+          <h2>Belirtiye Göre Sorun Giderme</h2>
+          <p>Önce basit kontrolleri yapın; basınç sınırı, sızıntı veya kimyasal uyumsuzluk şüphesinde cihaz üreticisi prosedürlerine ve laboratuvar SOP’sine uyun.</p>
+        </div>
+      </div>
+      <label class="search-box" for="troubleSearch"><span style="color:#94a3b8">⌕</span><input id="troubleSearch" type="search" placeholder="Belirti ara: baseline, tailing, basınç..." autocomplete="off"></label>
+      <div class="table-wrap" style="margin-top:14px">
+        <table class="trouble-table" id="troubleTable">
+          <thead><tr><th>Belirti</th><th>Olası nedenler</th><th>Kontrol / ilk yaklaşım</th></tr></thead>
+          <tbody>
+            <tr><td>Retansiyon zamanı azalıyor</td><td>Akış artışı, daha kuvvetli mobil faz, pH/iyonlaşma değişikliği, kolon sıcaklığı</td><td>Akış ve mobil faz bileşimini ölç; pH ve sıcaklığı doğrula; uygun standartla karşılaştır.</td></tr>
+            <tr><td>Retansiyon zamanı artıyor</td><td>Akış düşüşü, organik oran azalması, kolon kirlenmesi veya sıcaklık farkı</td><td>Pompa akışını ve karışımı kontrol et; basınç trendi ve kolon geçmişini incele.</td></tr>
+            <tr><td>Düşük çözünürlük / ko-elüsyon</td><td>Yanlış seçicilik, uygunsuz pH, kısa kolon, fazla örnek yükü, büyük/yaşlanmış partikül yatağı</td><td>Önce pH ve seçicilik/kolon kimyasını tara; örnek yükünü azalt; Rs’yi iki komşu pikle hesapla.</td></tr>
+            <tr><td>Tailing</td><td>İkincil silanol etkileşimi, aktif yüzey, aşırı yük, pH uyumsuzluğu veya güçlü numune çözücüsü</td><td>İnert/end-capped kolon veya uygun pH değerlendir; enjeksiyon yükünü düşür ve numuneyi başlangıç koşuluna yaklaştır.</td></tr>
+            <tr><td>Fronting / geniş pik</td><td>Kolon aşırı yükü, örnek çözücüsünün kuvvetli olması, bağlantı ölü hacmi</td><td>Numuneyi seyrelt; enjeksiyon hacmini küçült; fitting ve kılcal bağlantıları incele.</td></tr>
+            <tr><td>Pik bölünmesi</td><td>Enjektör/bağlantı sorunu, örnek çökelmesi, kolon başı hasarı veya uyumsuz çözücü</td><td>Blank ve standartla karşılaştır; filtre/örnek çözünürlüğünü ve guard column/kolon başını kontrol et.</td></tr>
+            <tr><td>Hayalet pik / carryover</td><td>İğne/loop yetersiz yıkama, önceki yüksek konsantrasyon, kirli çözücü veya kolon</td><td>Güçlü needle wash optimize et; blank enjekte et; yüksek standart sonrası carryover testi uygula.</td></tr>
+            <tr><td>Dalgalı baseline / gürültü</td><td>Gaz/kabarcık, lamba veya dedektör, sıcaklık kararsızlığı, karışım/gradient problemi</td><td>Degasser, purge, kaçak, lamba enerjisi ve termal dengeyi sırayla kontrol et; mobil fazı taze hazırla.</td></tr>
+            <tr><td>Yüksek veya dalgalı basınç</td><td>Frit/guard/kolon tıkanıklığı, çökelme, hava kabarcığı veya pompa check valve</td><td>Üretici bakım prosedürüyle akışı hat bölümlerine ayır; basınç limitlerini aşma ve kolonu ters akıtma talimatını doğrula.</td></tr>
+            <tr><td>Sinyal yok</td><td>Dedektör/data sistemi kapalı, lamba kapalı, yanlış dalga boyu, pompa durması veya tıkanma</td><td>Akış, enjeksiyon, dedektör durumu, kanal/λ ve acquisition metodunu blank/standartla kontrol et.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
@@ -729,19 +894,45 @@
         <div class="calc-layout"><div class="calc-inputs">
           <div class="field"><label for="stock">Ana stok konsantrasyonu (µg/mL)</label><input id="stock" type="number" value="1000" step="0.1"></div>
           <div class="field"><label for="stockVol">Alınan stok hacmi (mL)</label><input id="stockVol" type="number" value="1" step="0.01"></div>
-          <div class="field"><label for="flaskVol">Nihai balon hacmi (mL)</label><input id="flaskVol" type="number" value="100" step="0.1"></div>
-          <div class="field"><label for="aliquot">Alikota alınan seyreltik (mL)</label><input id="aliquot" type="number" value="10" step="0.1"></div>
+          <div class="field"><label for="flaskVol">Ara çözelti son hacmi (mL)</label><input id="flaskVol" type="number" value="100" step="0.1"></div>
+          <div class="field"><label for="aliquot">Ara çözeltiden alınan alikot (mL)</label><input id="aliquot" type="number" value="10" step="0.1"></div>
+          <div class="field"><label for="finalVol">İkinci balon son hacmi (mL)</label><input id="finalVol" type="number" value="50" step="0.1"></div>
         </div><div class="calc-output">
-          <p class="formula">C₂ = C₁ × V₁ / V₂ &nbsp; | &nbsp; C<sub>örnek</sub> = (A<sub>örnek</sub> − b) / m</p>
-          <div class="result-grid"><div class="result"><span>Nihai seyreltik</span><strong id="diluted">—</strong></div><div class="result"><span>Alikot konsantrasyonu</span><strong id="aliquotResult">—</strong></div><div class="result"><span>Toplam seyreltme</span><strong id="dilutionFactor">—</strong></div><div class="result"><span>Uygulama kontrolü</span><strong id="dilutionCheck">—</strong></div></div>
-        </div></div>`;
+          <p class="formula">C₂ = C₁ × V₁ / V₂ &nbsp; | &nbsp; C₃ = C₂ × V₃ / V₄</p>
+          <div class="result-grid"><div class="result"><span>Ara çözelti C₂</span><strong id="diluted">—</strong></div><div class="result"><span>Son standart C₃</span><strong id="aliquotResult">—</strong></div><div class="result"><span>Toplam seyreltme</span><strong id="dilutionFactor">—</strong></div><div class="result"><span>Hacim kontrolü</span><strong id="dilutionCheck">—</strong></div></div>
+        </div></div>
+        <div class="calc-output" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Doğrusal kalibrasyon (en küçük kareler)</h3>
+          <p class="formula">y = m·x + b &nbsp; | &nbsp; R² = 1 − Σ(y−ŷ)² / Σ(y−ȳ)² &nbsp; | &nbsp; x<sub>örnek</sub> = (y<sub>örnek</sub>−b)/m</p>
+          <div class="table-wrap"><table class="standard-table"><thead><tr><th>Seviye</th><th>Konsantrasyon x</th><th>Alan/yanıt y</th></tr></thead><tbody>${[1,2,3,4,5].map((n)=>`<tr><td>STD ${n}</td><td><input id="cx${n}" type="number" value="${n*2}" step="0.1" style="width:100px"></td><td><input id="cy${n}" type="number" value="${10000*n+500}" step="1" style="width:120px"></td></tr>`).join('')}</tbody></table></div>
+          <div class="field" style="margin-top:12px"><label for="sampleResponse">Numune yanıtı</label><input id="sampleResponse" type="number" value="25500" step="1"></div>
+          <div class="result-grid"><div class="result"><span>Eğim m</span><strong id="curveSlope">—</strong></div><div class="result"><span>Kesişim b</span><strong id="curveIntercept">—</strong></div><div class="result"><span>R²</span><strong id="curveR2">—</strong></div><div class="result"><span>Numune konsantrasyonu / aralık</span><strong id="sampleConcentration">—</strong></div></div>
+          <div class="notice">R² tek başına kalibrasyon uygunluğunu kanıtlamaz. Kalıntı grafiği, ağırlıklandırma, aralık ve raporlanacak sonuçların yönteme uygunluğu ayrıca değerlendirilmelidir.</div>
+        </div>`;
       const update = () => {
-        const stock=numberValue('stock'), v1=numberValue('stockVol'), vf=numberValue('flaskVol'), aliquot=numberValue('aliquot');
+        const stock=numberValue('stock'), v1=numberValue('stockVol'), vf=numberValue('flaskVol'), aliquot=numberValue('aliquot'), finalVol=numberValue('finalVol');
         const diluted = vf>0 ? stock*v1/vf : 0;
+        const finalConcentration = finalVol>0 ? diluted*aliquot/finalVol : 0;
         document.getElementById('diluted').textContent = fmt(diluted)+' µg/mL';
-        document.getElementById('aliquotResult').textContent = aliquot>0 ? fmt(diluted)+' µg/mL' : '—';
-        document.getElementById('dilutionFactor').textContent = vf>0 ? fmt(vf/v1,4)+'×' : '—';
-        document.getElementById('dilutionCheck').textContent = v1>vf ? 'Hacim hatası' : (vf>0 && aliquot>0 ? 'Hesap uygun' : 'Eksik değer');
+        document.getElementById('aliquotResult').textContent = fmt(finalConcentration)+' µg/mL';
+        document.getElementById('dilutionFactor').textContent = finalConcentration>0 ? fmt(stock/finalConcentration,4)+'×' : '—';
+        document.getElementById('dilutionCheck').textContent = v1>vf || aliquot>finalVol ? 'Hacim hatası' : (vf>0 && finalVol>0 ? 'Hesap uygun' : 'Eksik değer');
+        const points=[1,2,3,4,5].map(n=>({x:numberValue('cx'+n),y:numberValue('cy'+n)}));
+        const meanX=points.reduce((s,p)=>s+p.x,0)/points.length;
+        const meanY=points.reduce((s,p)=>s+p.y,0)/points.length;
+        const denominator=points.reduce((s,p)=>s+(p.x-meanX)**2,0);
+        const slope=denominator>0?points.reduce((s,p)=>s+(p.x-meanX)*(p.y-meanY),0)/denominator:0;
+        const intercept=meanY-slope*meanX;
+        const total=points.reduce((s,p)=>s+(p.y-meanY)**2,0);
+        const residual=points.reduce((s,p)=>s+(p.y-(slope*p.x+intercept))**2,0);
+        const r2=total>0?1-residual/total:0;
+        const response=numberValue('sampleResponse');
+        document.getElementById('curveSlope').textContent=fmt(slope,3);
+        document.getElementById('curveIntercept').textContent=fmt(intercept,3);
+        document.getElementById('curveR2').textContent=fmt(r2,6);
+        const sampleConcentration=slope!==0?(response-intercept)/slope:NaN;
+        const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x));
+        document.getElementById('sampleConcentration').textContent=Number.isFinite(sampleConcentration)?fmt(sampleConcentration)+' · '+(sampleConcentration>=minX&&sampleConcentration<=maxX?'kalibrasyon aralığında':'aralık dışı, ekstrapolasyon'):'—';
       };
       calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
     }
@@ -767,27 +958,125 @@
       };
       calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
     }
+    function renderTransfer() {
+      calculatorPanel.innerHTML=`
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="oldId">Eski kolon iç çapı (mm)</label><input id="oldId" type="number" value="4.6" step="0.1"></div>
+          <div class="field"><label for="oldLength">Eski kolon uzunluğu (mm)</label><input id="oldLength" type="number" value="150" step="1"></div>
+          <div class="field"><label for="oldFlow">Eski akış (mL/dk)</label><input id="oldFlow" type="number" value="1" step="0.05"></div>
+          <div class="field"><label for="oldGradient">Eski gradyan süresi (dk)</label><input id="oldGradient" type="number" value="20" step="0.5"></div>
+          <div class="field"><label for="newId">Yeni kolon iç çapı (mm)</label><input id="newId" type="number" value="2.1" step="0.1"></div>
+          <div class="field"><label for="newLength">Yeni kolon uzunluğu (mm)</label><input id="newLength" type="number" value="100" step="1"></div>
+        </div><div class="calc-output">
+          <p class="formula">F₂ = F₁(d₂/d₁)² &nbsp; | &nbsp; tG₂ = tG₁ × (Vcol₂/Vcol₁) × (F₁/F₂), &nbsp; Vcol ∝ d²L</p>
+          <div class="result-grid"><div class="result"><span>Yeni akış (eşit yüzey hızı)</span><strong id="scaledFlow">—</strong></div><div class="result"><span>Kolon hacim oranı</span><strong id="columnRatio">—</strong></div><div class="result"><span>Yeni gradyan süresi</span><strong id="scaledGradient">—</strong></div><div class="result"><span>Ölçekleme varsayımı</span><strong id="transferAssumption">—</strong></div></div>
+          <div class="notice">Bu yaklaşık ölçekleme aynı kolon kimyası, benzer partikül/porozite ve sabit lineer hız varsayar. Sistem dwell volume, gradyan gecikmesi, ekstra-kolon hacim, basınç ve cihaz karışım karakteristiği için yeniden optimize edin.</div>
+        </div></div>`;
+      const update=()=>{
+        const d1=numberValue('oldId'),l1=numberValue('oldLength'),f1=numberValue('oldFlow'),tg1=numberValue('oldGradient'),d2=numberValue('newId'),l2=numberValue('newLength');
+        const f2=d1>0?f1*(d2/d1)**2:0;
+        const ratio=d1>0&&l1>0?(d2/d1)**2*(l2/l1):0;
+        const tg2=f1>0&&f2>0?tg1*ratio*(f1/f2):NaN;
+        document.getElementById('scaledFlow').textContent=fmt(f2,3)+' mL/dk';
+        document.getElementById('columnRatio').textContent=fmt(ratio,3)+'×';
+        document.getElementById('scaledGradient').textContent=Number.isFinite(tg2)?fmt(tg2,2)+' dk':'Girdileri kontrol et';
+        document.getElementById('transferAssumption').textContent='Eşit yüzey hızı';
+      };
+      calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));update();
+    }
+    function renderIonization() {
+      calculatorPanel.innerHTML=`
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="ionType">İyonlaşma türü</label><select id="ionType"><option value="acid">Zayıf asit (HA ⇌ H⁺ + A⁻)</option><option value="base">Zayıf baz (BH⁺ ⇌ B + H⁺)</option></select></div>
+          <div class="field"><label for="ionPka">Analit pKa</label><input id="ionPka" type="number" value="4.5" step="0.1"></div>
+          <div class="field"><label for="mobilePh">Mobil faz pH</label><input id="mobilePh" type="number" value="3" step="0.1"></div>
+        </div><div class="calc-output">
+          <p class="formula">Zayıf asit: %A⁻ = 100/[1+10^(pKa−pH)] &nbsp; | &nbsp; Zayıf baz: %BH⁺ = 100/[1+10^(pH−pKa)]</p>
+          <div class="result-grid"><div class="result"><span>İyonlaşmış fraksiyon</span><strong id="ionizedFraction">—</strong></div><div class="result"><span>Nötr fraksiyon</span><strong id="neutralFraction">—</strong></div><div class="result"><span>pH − pKa</span><strong id="phDifference">—</strong></div><div class="result"><span>Yaklaşık durum</span><strong id="ionizationNote">—</strong></div></div>
+          <div class="notice">Hesap ideal Henderson–Hasselbalch yaklaşımıdır; gerçek pH, tampon kapasitesi, sıcaklık, organik çözücü yüzdesi, aktivite katsayıları ve analitin birden fazla pKa’sı sonucu etkiler. Tampon pH’ı, kolon pH sınırı ve analit kararlılığıyla uyumlu seçilmelidir.</div>
+        </div></div>`;
+      const update=()=>{
+        const pka=numberValue('ionPka'),ph=numberValue('mobilePh'),acid=document.getElementById('ionType').value==='acid';
+        const fraction=acid?1/(1+10**(pka-ph)):1/(1+10**(ph-pka));
+        const ionized=fraction*100;
+        document.getElementById('ionizedFraction').textContent=fmt(ionized,2)+'%';
+        document.getElementById('neutralFraction').textContent=fmt(100-ionized,2)+'%';
+        document.getElementById('phDifference').textContent=(ph-pka>=0?'+':'')+fmt(ph-pka,2);
+        document.getElementById('ionizationNote').textContent=Math.abs(ph-pka)>=2?'Baskın tek form (>~99% ideal)':'Karışık iyonlaşma';
+      };
+      calculatorPanel.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',update));update();
+    }
     function renderSuitability() {
       calculatorPanel.innerHTML = `
         <div class="calc-layout"><div class="calc-inputs">
           <div class="field"><label for="tr">Retansiyon zamanı tR (dk)</label><input id="tr" type="number" value="6.20" step="0.01"></div>
-          <div class="field"><label for="w">Pik taban genişliği w (dk)</label><input id="w" type="number" value="0.42" step="0.01"></div>
-          <div class="field"><label for="a">Ön/arka yarı genişlik a (dk)</label><input id="a" type="number" value="0.18" step="0.01"></div>
-          <div class="field"><label for="b">Sonraki yarı genişlik b (dk)</label><input id="b" type="number" value="0.23" step="0.01"></div>
-          <div class="field"><label for="rs">Çözünürlük Rs</label><input id="rs" type="number" value="2.1" step="0.1"></div>
-          <div class="field"><label for="rsd">Tekrar analiz RSD (%)</label><input id="rsd" type="number" value="0.8" step="0.1"></div>
+          <div class="field"><label for="w">Pik taban genişliği w<sub>b</sub> (dk)</label><input id="w" type="number" value="0.42" step="0.01"></div>
+          <div class="field"><label for="w05">Pik genişliği %5 yükseklikte W₀.₀₅ (dk)</label><input id="w05" type="number" value="0.38" step="0.01"></div>
+          <div class="field"><label for="front">Ön yarı genişlik f, %5'te (dk)</label><input id="front" type="number" value="0.17" step="0.01"></div>
+          <div class="field"><label for="tr2">Komşu pik tR₂ (dk)</label><input id="tr2" type="number" value="6.75" step="0.01"></div>
+          <div class="field"><label for="w2">Komşu pik w₂ (dk)</label><input id="w2" type="number" value="0.45" step="0.01"></div>
+          <div class="field"><label for="area1">SST pik alanı — Enjeksiyon 1</label><input id="area1" type="number" value="100100" step="1"></div>
+          <div class="field"><label for="area2">SST pik alanı — Enjeksiyon 2</label><input id="area2" type="number" value="99900" step="1"></div>
+          <div class="field"><label for="area3">SST pik alanı — Enjeksiyon 3</label><input id="area3" type="number" value="100050" step="1"></div>
+          <div class="field"><label for="area4">SST pik alanı — Enjeksiyon 4</label><input id="area4" type="number" value="100020" step="1"></div>
+          <div class="field"><label for="area5">SST pik alanı — Enjeksiyon 5</label><input id="area5" type="number" value="99950" step="1"></div>
+          <div class="field"><label for="area6">SST pik alanı — Enjeksiyon 6</label><input id="area6" type="number" value="100030" step="1"></div>
+          <div class="field"><label for="nLimit">Metot N alt sınırı</label><input id="nLimit" type="number" value="2000" step="100"></div>
+          <div class="field"><label for="tLimit">Metot T üst sınırı</label><input id="tLimit" type="number" value="2" step="0.1"></div>
+          <div class="field"><label for="rsLimit">Metot Rs alt sınırı</label><input id="rsLimit" type="number" value="1.5" step="0.1"></div>
+          <div class="field"><label for="rsdLimit">Metot alan RSD üst sınırı (%)</label><input id="rsdLimit" type="number" value="2" step="0.1"></div>
         </div><div class="calc-output">
-          <p class="formula">N = 16(tR/w)² &nbsp; | &nbsp; T = (a+b)/(2a) &nbsp; | &nbsp; SST: N ↑, Rs ≥1.5, T 0.8–2.0, RSD ≤2%</p>
-          <div class="check-grid"><div><span>Teorik tabaka</span><strong id="plates">—</strong></div><div><span>Kuyruklanma</span><strong id="tailing">—</strong></div><div><span>Çözünürlük</span><strong id="resolution">—</strong></div><div><span>Tekrarlanabilirlik</span><strong id="repeatability">—</strong></div></div>
+          <p class="formula">N = 16(tR/w<sub>b</sub>)² &nbsp; | &nbsp; T = W₀.₀₅/(2f) &nbsp; | &nbsp; Rs = 2(tR₂−tR₁)/(w₁+w₂) &nbsp; | &nbsp; RSD = 100·s/ȳ</p>
+          <div class="check-grid"><div><span>Teorik tabaka</span><strong id="plates">—</strong></div><div><span>Kuyruklanma</span><strong id="tailing">—</strong></div><div><span>Çözünürlük</span><strong id="resolution">—</strong></div><div><span>Alan RSD</span><strong id="repeatability">—</strong></div><div><span>Ortalama pik alanı</span><strong id="meanArea">—</strong></div><div><span>Enjeksiyon sayısı</span><strong id="replicateCount">—</strong></div></div>
+          <div class="notice">Gösterilen kabul limitleri örnek başlangıç değerleridir ve kullanıcı tarafından değiştirilebilir. Geçerli monograf/SOP/protokol limitlerini girin; bu araç sertifikalı sistem uygunluk kararı oluşturmaz.</div>
         </div></div>`;
       const update=()=>{
-        const tr=numberValue('tr'), w=numberValue('w'), a=numberValue('a'), b=numberValue('b'), rs=numberValue('rs'), rsd=numberValue('rsd');
+        const tr=numberValue('tr'), w=numberValue('w'), w05=numberValue('w05'), front=numberValue('front'), tr2=numberValue('tr2'), w2=numberValue('w2');
+        const nLimit=numberValue('nLimit'), tLimit=numberValue('tLimit'), rsLimit=numberValue('rsLimit'), rsdLimit=numberValue('rsdLimit');
+        const areas=[1,2,3,4,5,6].map(n=>numberValue('area'+n)).filter(v=>v>0);
+        const meanArea=areas.length?areas.reduce((s,v)=>s+v,0)/areas.length:0;
+        const sd=areas.length>1?Math.sqrt(areas.reduce((s,v)=>s+(v-meanArea)**2,0)/(areas.length-1)):0;
+        const rsd=meanArea>0?sd/meanArea*100:0;
         const plates=w>0?16*(tr/w)*(tr/w):0;
-        const tail=a>0?(a+b)/(2*a):0;
+        const tail=front>0?w05/(2*front):0;
+        const rs=(w+w2)>0?2*(tr2-tr)/(w+w2):0;
         document.getElementById('plates').textContent=fmt(plates,0)+' tabaka';
-        document.getElementById('tailing').textContent=fmt(tail,2)+(tail>=0.8&&tail<=2?' · Uygun':' · Kontrol');
-        document.getElementById('resolution').textContent=fmt(rs,2)+(rs>=1.5?' · Uygun':' · Yetersiz');
-        document.getElementById('repeatability').textContent=fmt(rsd,2)+'% '+(rsd<=2?'· Uygun':'· Kontrol');
+        document.getElementById('tailing').textContent=fmt(tail,2)+(tail>0&&tail<=tLimit?' · Limit içinde':' · Limit dışı');
+        document.getElementById('resolution').textContent=fmt(rs,2)+(rs>=rsLimit?' · Limit içinde':' · Limit dışı');
+        document.getElementById('repeatability').textContent=areas.length<2?'En az 2 enjeksiyon gerekli':fmt(rsd,2)+'% '+(rsd<=rsdLimit?'· Limit içinde':'· Limit dışı');
+        document.getElementById('meanArea').textContent=areas.length?fmt(meanArea,1):'—';
+        document.getElementById('replicateCount').textContent=areas.length+' enj.';
+        document.getElementById('plates').textContent=fmt(plates,0)+' '+(plates>=nLimit?'· Limit içinde':'· Limit dışı');
+      };
+      calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
+    }
+    function renderSeparation() {
+      calculatorPanel.innerHTML = `
+        <div class="calc-layout"><div class="calc-inputs">
+          <div class="field"><label for="deadTime">Ölü zaman t₀ (dk)</label><input id="deadTime" type="number" value="1.20" step="0.01"></div>
+          <div class="field"><label for="ret1">Pik 1 retansiyon zamanı (dk)</label><input id="ret1" type="number" value="4.80" step="0.01"></div>
+          <div class="field"><label for="ret2">Pik 2 retansiyon zamanı (dk)</label><input id="ret2" type="number" value="5.45" step="0.01"></div>
+          <div class="field"><label for="width1">Pik 1 taban genişliği (dk)</label><input id="width1" type="number" value="0.42" step="0.01"></div>
+          <div class="field"><label for="width2">Pik 2 taban genişliği (dk)</label><input id="width2" type="number" value="0.45" step="0.01"></div>
+          <div class="field"><label for="columnLength">Kolon uzunluğu L (mm)</label><input id="columnLength" type="number" value="150" step="1"></div>
+        </div><div class="calc-output">
+          <p class="formula">k′ = (tR−t₀)/t₀ &nbsp; | &nbsp; α = k′₂/k′₁ &nbsp; | &nbsp; Rs = 2ΔtR/(w₁+w₂) &nbsp; | &nbsp; H = L/N</p>
+          <div class="result-grid"><div class="result"><span>Retansiyon k′₁ / k′₂</span><strong id="retFactors">—</strong></div><div class="result"><span>Seçicilik α</span><strong id="selectivity">—</strong></div><div class="result"><span>Çözünürlük Rs</span><strong id="pairResolution">—</strong></div><div class="result"><span>N₁ / N₂ tabaka</span><strong id="pairPlates">—</strong></div><div class="result"><span>HETP H₁ / H₂</span><strong id="hetp">—</strong></div><div class="result"><span>Teorik Rs tahmini</span><strong id="estimatedRs">—</strong></div></div>
+          <div class="notice" id="resolutionNote">Rs yaklaşık 1.5 çoğu basit durumda baz çizgisi ayrımına işaret eden bir hedef olarak kullanılır; gerçek hedef analiz amacına ve ilgili monograf/SOP’ye bağlıdır.</div>
+        </div></div>`;
+      const update=()=>{
+        const t0=numberValue('deadTime'),t1=numberValue('ret1'),t2=numberValue('ret2'),w1=numberValue('width1'),w2=numberValue('width2'),length=numberValue('columnLength');
+        const k1=t0>0?(t1-t0)/t0:0, k2=t0>0?(t2-t0)/t0:0, alpha=k1>0?k2/k1:0;
+        const rs=(w1+w2)>0?2*(t2-t1)/(w1+w2):0;
+        const n1=w1>0?16*(t1/w1)**2:0, n2=w2>0?16*(t2/w2)**2:0;
+        const nAverage=(n1+n2)/2, kAverage=(k1+k2)/2;
+        const rsEstimate=alpha>1&&kAverage>0&&nAverage>0?Math.sqrt(nAverage)/4*((alpha-1)/alpha)*(kAverage/(1+kAverage)):0;
+        document.getElementById('retFactors').textContent=fmt(k1,2)+' / '+fmt(k2,2);
+        document.getElementById('selectivity').textContent=fmt(alpha,3)+(alpha>1?'':' · pik sırası?');
+        document.getElementById('pairResolution').textContent=fmt(rs,2)+(rs>=1.5?' · iyi ayrım hedefi':' · kritik çift kontrolü');
+        document.getElementById('pairPlates').textContent=fmt(n1,0)+' / '+fmt(n2,0);
+        document.getElementById('hetp').textContent=length>0&&n1>0&&n2>0?fmt(length/n1,4)+' / '+fmt(length/n2,4)+' mm':'—';
+        document.getElementById('estimatedRs').textContent=fmt(rsEstimate,2);
       };
       calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
     }
@@ -798,22 +1087,27 @@
           <div class="field"><label for="theoretical">Beklenen / teorik sonuç</label><input id="theoretical" type="number" value="100" step="0.1"></div>
           <div class="field"><label for="standard">Kontrol standardı yanıtı</label><input id="standard" type="number" value="101200" step="1"></div>
           <div class="field"><label for="initial">Referans STD 1 yanıtı</label><input id="initial" type="number" value="100000" step="1"></div>
+          <div class="field"><label for="recoveryLow">Recovery alt sınırı (%)</label><input id="recoveryLow" type="number" value="98" step="0.1"></div>
+          <div class="field"><label for="recoveryHigh">Recovery üst sınırı (%)</label><input id="recoveryHigh" type="number" value="102" step="0.1"></div>
+          <div class="field"><label for="driftLimit">Ara kontrol sapma sınırı (%)</label><input id="driftLimit" type="number" value="2" step="0.1"></div>
         </div><div class="calc-output">
           <p class="formula">Recovery (%) = Ölçülen / Teorik × 100 &nbsp; | &nbsp; Kontrol sapması (%) = (QC−STD₁) / STD₁ × 100</p>
-          <div class="result-grid"><div class="result"><span>Recovery</span><strong id="recoveryValue">—</strong></div><div class="result"><span>Kontrol standardı sapması</span><strong id="standardDrift">—</strong></div><div class="result"><span>STD 1 kabulü</span><strong id="recoveryCheck">—</strong></div><div class="result"><span>Ara kontrol önerisi</span><strong id="qcAdvice">—</strong></div></div>
+          <div class="result-grid"><div class="result"><span>Recovery</span><strong id="recoveryValue">—</strong></div><div class="result"><span>Kontrol standardı sapması</span><strong id="standardDrift">—</strong></div><div class="result"><span>Recovery limiti</span><strong id="recoveryCheck">—</strong></div><div class="result"><span>Ara kontrol değerlendirmesi</span><strong id="qcAdvice">—</strong></div></div>
+          <div class="notice">Recovery ve QC sınırları protokol/analit/konsantrasyon seviyesine göre değişir. Varsayılanlar yalnızca örnektir; valide edilmiş kabul kriterlerini girin.</div>
         </div></div>`;
       const update=()=>{
         const measured=numberValue('measured'), theoretical=numberValue('theoretical'), standard=numberValue('standard'), initial=numberValue('initial');
+        const low=numberValue('recoveryLow'), high=numberValue('recoveryHigh'), driftLimit=numberValue('driftLimit');
         const recovery=theoretical>0?measured/theoretical*100:0;
         const drift=initial>0?(standard-initial)/initial*100:0;
         document.getElementById('recoveryValue').textContent=fmt(recovery,2)+'%';
         document.getElementById('standardDrift').textContent=(drift>=0?'+' :'')+fmt(drift,2)+'%';
-        document.getElementById('recoveryCheck').textContent=recovery>=98&&recovery<=102?'Uygun aralık':'Kontrol sınırı';
-        document.getElementById('qcAdvice').textContent=Math.abs(drift)<=2?'Ara kontrol izlenebilir':'Sistemi yeniden dengele';
+        document.getElementById('recoveryCheck').textContent=recovery>=low&&recovery<=high?'Tanımlı limitte':'Limit dışı';
+        document.getElementById('qcAdvice').textContent=Math.abs(drift)<=driftLimit?'Tanımlı limitte':'Limit dışı · incele';
       };
       calculatorPanel.querySelectorAll('input').forEach(i=>i.addEventListener('input',update)); update();
     }
-    const calculators={calibration:renderCalibration,volume:renderVolume,suitability:renderSuitability,recovery:renderRecovery};
+    const calculators={calibration:renderCalibration,volume:renderVolume,transfer:renderTransfer,ionization:renderIonization,separation:renderSeparation,suitability:renderSuitability,recovery:renderRecovery};
     document.getElementById('toolTabs').addEventListener('click',e=>{
       const tab=e.target.closest('[data-tool]');
       if(!tab)return;
@@ -822,6 +1116,47 @@
       calculators[tab.dataset.tool]();
     });
     renderCalibration();
+
+    function updateColumnRecommendation() {
+      const type=document.getElementById('analyteType').value;
+      const mode=document.getElementById('separationMode').value;
+      const mw=Number(document.getElementById('analyteMw').value);
+      const pka=Number(document.getElementById('analytePka').value);
+      const goal=document.getElementById('methodGoal').value;
+      const sample=document.getElementById('sampleType').value;
+      const ms=document.getElementById('msCompatible').value==='yes';
+      let phase='RP-C18, başlangıç taraması için', rationale='Geniş uygulama alanı olan ters faz yaklaşımını ilk tarama olarak değerlendir.';
+      if(type==='polar'){phase='HILIC (amid / zwitteriyonik) veya polar-embedded RP';rationale='Çok polar analitler RP’de zayıf tutulabilir; HILIC’te yüksek ACN ile başlangıç ve su/tampon oranı ile elüsyon taranır.'}
+      if(type==='acid'){phase='C18 veya phenyl; pH taraması ile';rationale='Analit pKa çevresinde iyonlaşma değişimi retansiyon ve pik şeklini etkiler; iyonlaşmayı kontrol etmek için pH’ı pKa’dan yeterince uzak ve kolon toleransı içinde tarayın.'}
+      if(type==='base'){phase='End-capped / base-deactivated C18 veya phenyl';rationale='Bazik analitlerin silanol etkileşimi tailing yapabilir; yüksek saflıkta silika, end-capping ve uygun pH seçiciliği iyileştirebilir.'}
+      if(type==='protein'){phase=mw>4000?'Geniş gözenekli C4/C8 veya uygun SEC (100–300 Å sınıfı gözenekleri değerlendirin)':'Peptit uygulamasına göre C18/C8 (gözenek boyutu analit erişimine göre)';
+        rationale='Peptit/proteinlerde gözenek erişimi kritik olur. Küçük moleküllerde sıklıkla 60–80 Å, daha büyük biyomoleküllerde 100–300 Å sınıfı başlangıç noktasıdır; kesin seçim molekül boyutu/kolon üreticisi ile doğrulanır.'}
+      if(type==='polymer'){phase='SEC/GPC veya GFC';rationale='Boyut dışlama ayırımında gözenek erişimi ve kalibrasyon standardı belirleyicidir; RP retansiyonu molekül ağırlık dağılımını tek başına vermez.'}
+      if(type==='ionic'){phase='İyon değişim (anyon/kation değiştirici) veya iyon çifti RP';rationale='Net yük, pH ve tampon iyonik gücü retansiyonu kontrol eder; uygun sabit faz analitin yüküne ve hedeflenen elüsyon koşullarına göre seçilir.'}
+      const modeRecommendations={
+        rp:['RP-C18 / C8 / phenyl','Hidrofobik faz-partisyon etkileşimi; organik çözücü gücü ve pH ile seçicilik ayarlanır.'],
+        np:['Normal faz (silika / polar faz)','Polar sabit faz ve daha az polar mobil faz; su içeriği ve nem kontrolü kritik olabilir.'],
+        hilic:['HILIC (amid / zwitteriyonik / silika)','Yüksek organik mobil faz ve su/tampon oranıyla çok polar bileşikleri tutmayı hedefler; başlangıç dengelemesi uzun olabilir.'],
+        hic:['HIC (hidrofobik etkileşim)','Özellikle biyomoleküllerde kontrollü hidrofobik etkileşim; tuz gradyanı ve biyolojik uyumluluk metotla optimize edilir.'],
+        ion:['İyon değişim (SAX/WAX/SCX/WCX)','Analit yükü, pH, pKa ve iyonik güç seçimi belirler; tampon ve tuz uyumu dedektörle doğrulanır.'],
+        sec:['SEC / GPC / GFC','Ayırım molekül boyutu/hidrodinamik hacme dayanır; gözenek aralığı ve uygun kalibrasyon standardı seçilir.'],
+        chiral:['Kiral sabit faz (polisakkarit / türev vb.)','Enantiyomerler arasındaki seçicilik kiral tanıma etkileşimlerine dayanır; kolon ve çözücü üretici metodu ile taranır.']
+      };
+      if(modeRecommendations[mode]){phase=modeRecommendations[mode][0];rationale=modeRecommendations[mode][1]}
+      if(goal==='resolution'){if(mode==='auto')phase+='; gerekirse farklı seçicilikte faz ile tarama';rationale+=' Kritik çiftte önce seçicilik (α) iyileştirilir; yalnız kolon boyunu uzatmak süreyi ve basıncı artırabilir.'}
+      if(goal==='speed'){rationale+=' Daha küçük partikül veya kısa kolon hız kazandırabilir; sistemin basınç sınırı ve ekstra-kolon hacmi doğrulanmalıdır.'}
+      if(goal==='sensitivity'){rationale+=' Enjeksiyon yükü ve matris temizliği optimize edilir; aşırı yükleme pik şekli ve nicel doğruluğu bozar.'}
+      if(goal==='ms'||ms){rationale+=' LC-MS’te uçucu tampon (ör. formiat/asetat) ve düşük tuz/iyonik olmayan katkı seç; uçucu olmayan fosfat gibi tamponlardan kaçın.'}
+      let matrix='Filtrasyon/çöktürme ve blank kontrolüyle matriks etkisini değerlendir.';
+      if(sample==='biological')matrix='Protein çöktürme, sıvı-sıvı veya SPE temizliği ve matriks eşlemeli QC/izotopik iç standart seçeneklerini değerlendir.';
+      if(sample==='formulation')matrix='Yardımcı maddeler için placebo blank, çözünme/ekstraksiyon geri kazanımı ve carryover kontrolü ekle.';
+      if(sample==='food')matrix='Pigment/lipit temizliği, ekstraksiyon geri kazanımı ve matriks eşleştirilmiş kalibrasyon ihtiyacını değerlendir.';
+      const pkaText=(type==='acid'||type==='base')&&Number.isFinite(pka)?` pKa=${fmt(pka,2)} olduğundan, seçilecek çalışma pH’ı iyonlaşma ve kolon kararlılığıyla birlikte taranmalıdır.`:'';
+      document.getElementById('columnRecommendation').innerHTML=`<h3>Başlangıç önerisi: ${phase}</h3><p>${rationale}${pkaText}</p><p><strong>Silika/kolon kontrolü:</strong> ligand (C18/C8/phenyl), karbon yükü, end-capping, silika saflığı, partikül boyutu ve gözenek hacmini kıyasla. Kolon pH limiti ve solvent uyumu mutlaka üretici dokümanından kontrol edilmelidir.</p><p><strong>Numune yaklaşımı:</strong> ${matrix}</p><ul><li>İlk koşuldan sonra tR, k′, α, Rs, N ve T ölç.</li><li>Kötü ayırımda pH ve sabit faz seçiciliğini, sonra gradyan/akış/sıcaklığı değiştir.</li><li>Örnek çözücüsünü başlangıç mobil fazından daha kuvvetli yapmamaya çalış.</li></ul>`;
+    }
+    ['analyteType','separationMode','analyteMw','analytePka','methodGoal','sampleType','msCompatible'].forEach(id=>document.getElementById(id).addEventListener('input',updateColumnRecommendation));
+    document.getElementById('columnRecommendation').setAttribute('aria-live','polite');
+    updateColumnRecommendation();
 
     const search = document.getElementById('search');
     let activeCategory = 'all';
@@ -835,6 +1170,19 @@
       }));
     }
     search.addEventListener('input', applyFilters);
+    const prechecks=document.querySelectorAll('#precheckList input[type="checkbox"]');
+    const precheckProgress=document.getElementById('precheckProgress');
+    function updatePrecheckProgress(){
+      const completed=[...prechecks].filter(check=>check.checked).length;
+      precheckProgress.textContent=`Ön kontrol: ${completed} / ${prechecks.length} tamamlandı.${completed===prechecks.length?' Kontrol listesi tamamlandı; yerel kayıt oluşturulmamıştır.':''}`;
+    }
+    prechecks.forEach(check=>check.addEventListener('change',updatePrecheckProgress));
+    document.getElementById('troubleSearch').addEventListener('input',e=>{
+      const query=e.target.value.toLocaleLowerCase('tr').trim();
+      document.querySelectorAll('#troubleTable tbody tr').forEach(row=>{
+        row.hidden=!row.textContent.toLocaleLowerCase('tr').includes(query);
+      });
+    });
     document.getElementById('filters').addEventListener('click', e => {
       const button = e.target.closest('[data-filter]');
       if (!button) return;
@@ -850,6 +1198,9 @@
       if (link.dataset.target === 'hub') document.getElementById('hub').scrollIntoView();
       else if (link.dataset.target === 'calculators') document.getElementById('calculators').scrollIntoView();
       else if (link.dataset.target === 'sequence') document.getElementById('sequence').scrollIntoView();
+      else if (link.dataset.target === 'method-design') document.getElementById('method-design').scrollIntoView();
+      else if (link.dataset.target === 'standards') document.getElementById('standards').scrollIntoView();
+      else if (link.dataset.target === 'troubleshooting') document.getElementById('troubleshooting').scrollIntoView();
       else openModal(link.dataset.target);
     }));
 
