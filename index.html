@@ -551,10 +551,12 @@
       <nav class="nav-links" aria-label="Ana gezinme">
         <button class="nav-link active" data-target="hub">▦ <span>Hub</span></button>
         <button class="nav-link" data-target="system">≋ <span>Sistem Mimarisi</span></button>
-        <button class="nav-link" data-target="uv">☀ <span>UV-Vis &amp; PDA</span></button>
+        <button class="nav-link" data-target="uv">☀ <span>UV-Vis</span></button>
+        <button class="nav-link" data-target="pda">▤ <span>PDA / DAD</span></button>
         <button class="nav-link" data-target="fld">✣ <span>Floresans</span></button>
         <button class="nav-link" data-target="rid">♨ <span>RID</span></button>
-        <button class="nav-link" data-target="elsd">ϟ <span>ELSD &amp; CAD</span></button>
+        <button class="nav-link" data-target="elsd">ϟ <span>ELSD</span></button>
+        <button class="nav-link" data-target="cad">◌ <span>CAD</span></button>
         <button class="nav-link" data-target="ms">⌁ <span>LC-MS/MS</span></button>
         <button class="nav-link" data-target="ecd">◉ <span>ECD</span></button>
         <button class="nav-link" data-target="calculators">∑ <span>Hesaplamalar</span></button>
@@ -780,10 +782,10 @@
         ]
       },
       {
-        id:'uv', title:'UV-Vis / PDA Dedektörleri', badge:'Optik Spektroskopi', category:'optic', icon:'uv',
-        summary:'Kromofor grubu içeren bileşikleri 190–800 nm arasında ölçer; PDA tek enjeksiyonda çok dalga boylu spektrum ve pik saflığı sunar.',
-        tags:['Beer-Lambert','190–800 nm','Pik Saflığı'],
-        metrics:[['Spektral aralık','190–800 nm'],['Dalga boyu hassas.','±1–2 nm'],['Yanıt','Absorbans / AU']],
+        id:'uv', title:'UV-Vis Absorbans Dedektörü', badge:'Optik · Sabit / Değişken λ', category:'optic', icon:'uv',
+        summary:'Kolon çıkışındaki analitin UV veya görünür ışığı soğurmasını ölçer. Uygun kromoforu olan bileşiklerde rutin nicel tayin için yaygın bir seçenektir.',
+        tags:['Beer–Lambert','Dalga boyu seçimi','Akış hücresi'],
+        metrics:[['Ölçüm','Absorbans (AU)'],['Kaynak','D₂ / tungsten'],['Seçim','Analit λmax’ı']],
         details:[
           {title:'Işık Yolu',text:'D₂ ve tungsten kaynak ışığı kolimatör, akış hücresi ve difraksiyon ızgarasından geçerek fotodiyot dizisine düşer. PDA’da her dalga boyu eş zamanlı ölçülür.',bullets:['D₂: UV bölgesi, tungsten: görünür bölge','Akış hücresi: 5–10 mm optik yol çoğunlukla','PDA: difraksiyon ızgarası sonrası diyot dizisi']},
           {title:'Beer-Lambert ve Spektral Geçişler',text:'Absorbans A = εbc ile konsantrasyona doğrusal olarak ilişkilidir. Aromatik sistemlerde π→π* ve heteroatomlu bileşiklerde n→π* geçişleri önemlidir.',bullets:['ε: molar absorpsiyon katsayısı','b: hücre optik yolu, c: konsantrasyon','Çoklu λ taramasında spektral saflık testi']},
@@ -792,10 +794,17 @@
         ]
       },
       {
-        id:'fld', title:'Floresans Dedektörü', badge:'Seçici Optik', category:'optic', icon:'fld',
-        summary:'Uyarma ve emisyon dalga boylarıyla analit fluoresansını ölçer; UV-Vis’e göre 100–1000 kat hassas, ancak seçici davranır.',
+        id:'pda', title:'PDA / DAD Fotodiyot Dizisi Dedektörü', badge:'Optik · Çok Dalga Boylu', category:'optic', icon:'uv',
+        summary:'Aynı enjeksiyonda çok sayıda dalga boyunu eş zamanlı kaydeder; kromatogramla birlikte zamana bağlı UV-Vis spektrumu üretir.',
+        tags:['3B spektral veri','Çoklu λ','Pik saflığı taraması'],
+        metrics:[['Veri','Zaman × λ × absorbans'],['Optik','Izgara + fotodiyot dizisi'],['Kullanım','Çoklu λ / spektrum']],
+        details:[]
+      },
+      {
+        id:'fld', title:'Floresans Dedektörü (FLD)', badge:'Seçici Optik', category:'optic', icon:'fld',
+        summary:'Analiti bir uyarma dalga boyunda ışınlayıp emisyonunu ölçer; floresans veren veya türevlendirilen analitlerde yüksek seçicilik sunar.',
         tags:['λex / λem','Stokes Kayması','PMT'],
-        metrics:[['Hassasiyet','ng–pg seviyesi'],['Geometri','Emisyona 90°'],['Detektör','PMT']],
+        metrics:[['Hassasiyet','Yönteme bağlı'],['Geometri','Çoğunlukla 90°'],['Algılayıcı','PMT / modele bağlı']],
         details:[
           {title:'90 Derecelik Işık Yolu',text:'Ksenon lamba uyarma monokromatöründen çıkan ışık akış hücresini aydınlatır; emisyon ışığı 90° açıyla ayrılır ve PMT’ye ulaşır. Bu geometri gelen ışığı azaltır.',bullets:['Xenon: uyarma kaynağı','Eksitasyon/emisyon monokromatörleri','PMT: zayıf emisyon fotonunu yükseltir']},
           {title:'Floresans Olayı',text:'Analit fotonu soğurur, kısa süre sonra daha düşük enerjili foton yayar. Uyarma ve emisyon arasındaki enerji farkına Stokes kayması denir.',bullets:['Konjuge aromatik, PAH, aflatoksinler','OPA/FMOC türevli aminoasitler','Kuantum verimi sinyal güçlü etki']},
@@ -804,10 +813,10 @@
         ]
       },
       {
-        id:'rid', title:'Refraktif İndeks Dedektörü', badge:'Evrensel Algılama', category:'universal', icon:'rid',
+        id:'rid', title:'Diferansiyel Kırılma İndisi (RID)', badge:'Evrensel Algılama', category:'universal', icon:'rid',
         summary:'Mobil faz ve analit kırılma indisi farkını sapma ölçümüyle izler; şeker, alkol, polimer ve yağ gibi kromoforsuz bileşikleri algılar.',
         tags:['Δn','Izokratik','±0.001 °C'],
-        metrics:[['Sıcaklık kararl.','±0.001 °C'],['Kullanım','Izokratik'],['Pik yönü','Pozitif / negatif']],
+        metrics:[['Ölçüm','Kırılma indisi farkı'],['Kullanım','İzokratik tercih edilir'],['Kritik','Sıcaklık dengesi']],
         details:[
           {title:'Deflection Optik Hücresi',text:'Tungsten ışığı maske ve lens ile çift bölmeli hücreye ulaşır. Referans ve örnek bölgesindeki kırılma farkı ışın sapmasına ve fotodiyot yanıtına dönüşür.',bullets:['Referans hücresinde başlangıç mobil fazı','Örnek hücresinde kolon çıkışı','Çift elementli fotodiyot sapmayı izler']},
           {title:'Sinyal Oluşumu',text:'Analit kırılma indisi ile mobil faz farkı sapma üretir. Analit RI mobil fazdan düşükse negatif, yüksekse pozitif pik görülebilir.',bullets:['Snell yasası ve açı farkı','Çıkış: kırılma indisi sapması','Baselin stabilizasyonu kritik']},
@@ -816,10 +825,10 @@
         ]
       },
       {
-        id:'elsd', title:'ELSD & CAD Dedektörleri', badge:'Aerosol Analizi', category:'universal', icon:'el',
-        summary:'Mobil faz nebulize edilip buharlaştırılır, geriye kalan katı parçacık ışık saçılımı veya korona yüküyle ölçülür. Gradyan ve kromoforsuz bileşikleri destekler.',
-        tags:['Nebulizasyon','Drift Tube','Yüklü Aerosol'],
-        metrics:[['Gaz','Azot'],['Mobil faz','Uçucu'],['Yanıt','Kütle bağımlı']],
+        id:'elsd', title:'ELSD Işık Saçılım Dedektörü', badge:'Aerosol · Saçılan Işık', category:'universal', icon:'el',
+        summary:'Kolon elüatını aerosolleştirir, mobil fazı buharlaştırır ve kalan uçucu olmayan analit parçacıklarının ışık saçılımını ölçer.',
+        tags:['Nebulizatör','Buharlaştırma','Saçılan ışık'],
+        metrics:[['Algılama','Partikül ışık saçılımı'],['Gerekli faz','Uçucu bileşenler'],['Kalibrasyon','Sıklıkla doğrusal olmayan']],
         details:[
           {title:'Nebulizasyon ve Buharlaştırma',text:'Azotla mobil faz ince damlacık aerosola dönüşür; drift tüpünde uçucu bileşen buharlaşır ve yarı-uçucu olmayan analit katı partikül bırakır.',bullets:['Nebulizasyon: aerosol boyut dağılımı','Buharlaştırma: mobil fazın uzaklaştırılması','Kısım: ELSD veya CAD algılama bölümü']},
           {title:'Algılama Mekanizması',text:'ELSD lazer ışığını partiküllerden saçılan ışık olarak ölçer. CAD korona iğnesiyle yüklenen partikülleri elektrometer akımına dönüştürür.',bullets:['ELSD: Mie/Rayleigh saçılma','CAD: korona yükü ve yük toplanması','Her ikisi: kimyasal yapıdan bağımsız kütle yanıtı']},
@@ -828,10 +837,17 @@
         ]
       },
       {
-        id:'ms', title:'LC-MS / LC-MS/MS', badge:'Yapısal Analiz', category:'mass', icon:'ms',
+        id:'cad', title:'CAD Yüklü Aerosol Dedektörü', badge:'Aerosol · Korona Yükü', category:'universal', icon:'el',
+        summary:'Mobil faz uzaklaştırıldıktan sonra kalan analit partiküllerini korona boşalmasıyla yükler ve toplanan elektrik akımını ölçer.',
+        tags:['Corona Charger','Elektrometre','Uçucu mobil faz'],
+        metrics:[['Algılama','Partikül yük akımı'],['Gerekli faz','Uçucu bileşenler'],['Yanıt','Analit ve aralığa bağlı']],
+        details:[]
+      },
+      {
+        id:'ms', title:'Kütle Spektrometrisi (LC-MS/MS)', badge:'Yapısal Analiz', category:'mass', icon:'ms',
         summary:'İyonlaşma, vakum arayüzü, kütle analizi ve CID fragmentasyon ile molekül ağırlığı ve yapı doğrulama sağlar.',
         tags:['m/z','SIM / MRM','ESI / APCI'],
-        metrics:[['Akış','0.2–0.5 mL/dk'],['Mod','SIM / MRM'],['Selectivity','Yüksek']],
+        metrics:[['Mod','Full scan / SIM / MRM'],['Analizör','Cihaza bağlı'],['Seçicilik','Geçiş ve metoda bağlı']],
         details:[
           {title:'LC-MS Akış Yolu',text:'LC çıkışı ESI veya APCI kaynağına girer. ESI’de Taylor konisi ve Coulomb patlaması iyon üretir; vakum arayüzü gaz ve çözücü yükünü azaltır.',bullets:['ESI: polar ve iyonlaşabilen bileşikler','APCI: orta polarite ve daha az uçucu','Vakum arayüzü: kılcal, desolvation, lens']},
           {title:'MS/MS Çalışma Modu',text:'Q1 seçilen öncü iyonu geçirir, q2’de CID ile fragmentasyon üretir ve Q3 hedef ürün iyonunu seçer. MRM yüksek seçicilik ve hassasiyet sağlar.',bullets:['[M+H]+ ve [M-H]- moleküler iyonları','Na, NH4 ve diğer adduct oluşumları','MRM geçişi: öncü iyon→ürün iyonu']},
@@ -840,10 +856,10 @@
         ]
       },
       {
-        id:'ecd', title:'Elektrokimyasal Dedektör', badge:'Seçici Algılama', category:'selective', icon:'ec',
-        summary:'Redoks aktif bileşikleri üç elektrotlu amperometrik veya kulometrik hücreyle ultra düşük seviyede ölçer; iyon kromatografide iletkenlik de desteklenir.',
+        id:'ecd', title:'Elektrokimyasal Dedektör (ECD)', badge:'Seçici Algılama', category:'selective', icon:'ec',
+        summary:'Redoks-aktif analitlerin elektrot yüzeyindeki elektron transferini akım olarak izler; amperometrik veya kulometrik hücreyle seçici tayin sağlar.',
         tags:['Ag/AgCl','Camsı Karbon','Redoks'],
-        metrics:[['Potansiyel','mV ile ayarlı'],['Sinyal','nA–µA'],['Seçicilik','Çok yüksek']],
+        metrics:[['Ölçüm','Elektrokimyasal akım'],['Hücre','Amperometrik / kulometrik'],['Seçim','Çalışma potansiyeli']],
         details:[
           {title:'Üç Elektrotlu Hücre',text:'Çalışma elektrodu analit oksidasyon/indirgemenin gerçekleştiği yüzeydir. Referans elektrot potansiyeli sabitler; karşıt elektrot akım döngüsünü tamamlar.',bullets:['Çalışma: cam karbon, altın veya platin','Referans: Ag/AgCl','Karşıt: akımın tamamlanması']},
           {title:'Sinyal Oluşumu',text:'Belirli potansiyelde redoks aktif analit elektron alışverişine uğrar. Ölçülen akım Faraday yasasına göre analit miktarıyla ilişkilidir.',bullets:['Amperometrik: akımın zaman profili','Kulometrik: neredeyse eksiksiz elektron toplama','CD: iyonların elektrik iletkenliği']},
@@ -858,13 +874,66 @@
         metrics:[['Analit','Yapı / kromofor'],['Mobil faz','İzokratik / gradyan'],['Hedef','Hassasiyet / yapı']],
         details:[
           {title:'Karar Akışı',text:'Önce kromofor ve floresans özellikleri, sonra kromatografik mobil fazın uçuculuğu ve tuz içeriği, en sonunda kimyasal yapı doğrulaması ve maliyet değerlendirilir.',bullets:['UV/kromofor: UV-Vis veya PDA','Floresans/yüksek hassasiyet: FLD','İyon veya yapısal kesinlik: MS/MS']},
-          {title:'Mobil Faz Koşulları',text:'Gradyan elüsyon RID ile uyumsuzdur. ELSD/CAD ve MS uçucu tampon gerektirir. UV cut-off düşük dalga boylarında mobil fazı sınırlar.',bullets:['Izokratik evrensel: RID','Gradyan evrensel: ELSD/CAD','Yüksek seçicilik: MS/MS']},
+          {title:'Mobil Faz Koşulları',text:'RID çoğunlukla izokratik koşullarda uygundur. ELSD ve CAD uçucu olmayan analiti aerosol üzerinden farklı sinyallerle algılar; MS ise iyonlaşma uyumlu uçucu katkılar gerektirir. UV tabanlı dedektörlerde mobil faz geçirgenliği düşük dalga boylarını sınırlar.',bullets:['İzokratik, kromoforsuz analiz: RID değerlendirilebilir','Aerosol: ELSD saçılan ışığı, CAD partikül yükünü ölçer','Yüksek seçicilik/yapısal bilgi: MS/MS; kromoforlu çoklu kanal: PDA']},
           {title:'Analit Türüne Göre Kapsam',text:'Şeker ve polimerler için RID/ELSD/CAD; floresanslı ilaçlar ve türevler için FLD; redoks aktif bileşikler için ECD; yapı doğrulama için MS.',bullets:['Kromoforsuz: RID/ELSD/CAD','Ultra hassas: FLD/MS/ECD','Yapısal bilgi: PDA + MS kombinasyonu']},
           {title:'Son Kontroller',text:'Hassasiyet, doğrusal aralık, gradyan uyumu, veri bütünlüğü ve bakım yükünü birlikte değerlendirin. Tek dedektörle her ihtiyaca cevap vermek mümkün olmayabilir.',bullets:['Sistem dead volume ve akış uyumunu doğrulayın','Pik saflığı için PDA veya MS göz önünde bulundurun','Metot transferinde referans gereksinimlerini kontrol edin']}
         ]
       }
     ];
-    const tabs = ['Çalışma Prensibi','Neyi, Nasıl Ölçer?','Avantajlar & Uyumluluk','Püf Noktaları'];
+    const detectorDetails = {
+      uv: [
+        {title:'Işık yolu ve absorbans ölçümü',text:'Geniş bantlı ışık kaynağından gelen ışık, seçilen dalga boyunu ayıran optik elemandan geçerek kolon çıkışındaki akış hücresine ulaşır. Analitin ışığı soğurması, referans ışık şiddetine göre absorbans değişimi olarak kaydedilir. Tek dalga boylu değişken dalga boyu dedektörü bir seferde seçilen kanalı izler.',bullets:['Döteryum lamba UV, tungsten-halojen lamba görünür bölge için kullanılır; gerçek aralık cihaza bağlıdır.','Hücre optik yolu ve hacmi duyarlılığı, pik yayılımını ve basınç uyumunu etkiler.','Kaynak, optik yüzeyler ve hücre temizliği sinyal kararlılığı için önemlidir.']},
+        {title:'Beer–Lambert ve nicel yanıt',text:'Beer–Lambert yaklaşımında A = εbc; A absorbans, ε molar absorptivite, b optik yol ve c konsantrasyondur. Gerçek kromatografik nicel tayin çalışma aralığında standartlarla oluşturulan kalibrasyona dayanır. Yüksek absorbans, doygunluk veya matris girişimleri doğrusal ilişkiyi bozabilir.',bullets:['Dalga boyu, analit spektrumunda yeterli yanıt ve mobil fazın düşük arka plan verdiği bölgeden seçilir.','λmax duyarlılık için iyi başlangıçtır; seçicilik ve girişimler de değerlendirilir.','Pik alanı veya pik yüksekliği seçimi validasyon ve yöntem gereklilikleriyle tutarlı olmalıdır.']},
+        {title:'Analit uygunluğu ve sınırlamalar',text:'Kromofor taşıyan ilaçlar, aromatik bileşikler ve birçok safsızlık için sağlam, erişilebilir bir seçenektir. Kromoforu olmayan analitlerde doğrudan yanıt zayıf olabilir; türevlendirme veya farklı dedektör gerekebilir. Düşük dalga boyunda mobil faz, katkı ve çözücülerin soğurması taban çizgisini yükseltebilir.',bullets:['Çözücülerin UV kesim değerleri yaklaşık olup saflık ve karışım bileşimine bağlıdır.','Tampon, asit/baz katkısı ve gradyan bileşimi seçilen dalga boyunda blank ile kontrol edilir.','UV sinyali tek başına bileşik kimliğini kanıtlamaz; gerektiğinde ortogonal doğrulama gerekir.']},
+        {title:'Metot kurulumu ve arıza bulma',text:'Standart ve numune spektrumlarını, mobil faz blankını ve beklenen konsantrasyon aralığını kullanarak dalga boyunu belirleyin; hücreyi yıkayıp taban çizgisinin kararlı hale gelmesini bekleyin. Gürültü, sürüklenme veya tekrarlanamayan alanlarda lamba enerjisi, hücre kabarcığı/kirlenmesi, mobil faz saflığı ve akış kararlılığı kontrol edilir.',bullets:['Dalga boyu ve bant genişliğini cihaz/metot gerekliliğine göre sabitleyin.','Negatif pik veya ani sıçramada kabarcık, çözücü bileşimi ve hücre kirlenmesini araştırın.','Düşük sinyalde analit spektrumu, hücre, lamba durumu ve kalibrasyon aralığını doğrulayın.']}
+      ],
+      pda: [
+        {title:'Dizi optiği ve veri toplama',text:'Kolon çıkışından gelen ışık akış hücresinden geçer; kırınım ızgarası farklı dalga boylarını ayırır ve fotodiyot dizisi bunları eş zamanlı algılar. Böylece her zaman noktasında spektral veri elde edilir ve dalga boyu-kromatogram ilişkisi incelenebilir. Optik düzen, çözünürlük ve ölçüm aralığı modele göre değişir.',bullets:['UV-Vis absorbans ölçümündeki kaynak ve hücre bileşenlerini paylaşır.','Diyot sayısı ve spektral çözünürlük cihaz tasarımına bağlıdır.','Zamansal örnekleme hızı, dar piklerde pik başına yeterli veri noktası bırakmalıdır.']},
+        {title:'Kromatogram, spektrum ve pik saflığı',text:'Bir veya birden fazla dalga boyu kanalından kromatogram çıkarılabilir; pik boyunca spektrumlar karşılaştırılabilir. Pik saflığı algoritması spektral benzerlik değerlendirmesine yardımcı olur ama ko-elüsyonu kesin biçimde dışlamaz. Benzer spektrumlu bileşikler, düşük sinyal veya küçük safsızlıklar gözden kaçabilir.',bullets:['Spektrum karşılaştırması pik önü, tepesi ve kuyruğunda yeterli sinyal varsa anlamlıdır.','Saflık çıktısı kimlik testi ya da LC-MS doğrulamasının yerine geçmez.','Ham spektral veri, metot ve veri sistemi ayarlarına göre saklanmalı ve gözden geçirilmelidir.']},
+        {title:'Uygunluk ve ölçüm sınırlamaları',text:'Çoklu analit, bilinmeyen pik taraması ve dalga boyu optimizasyonunda esneklik sağlar; ancak analit yine UV-Vis ışığı soğurmalıdır. Spektral çözünürlük, gürültü, ışık saçılması ve dalga boyu doğruluğu yorumlanabilirliği etkiler. PDA spektral bilgi sağlar, molekül kütlesini doğrudan ölçmez.',bullets:['Farklı λmax değerli analitler için aynı enjeksiyondan uygun kanallar seçilebilir.','Düşük dalga boyunda mobil faz soğurması spektrumu ve taban çizgisini bozabilir.','Pik saflığı yalnızca yöntemin algılama gücü dahilindeki farklılıkları gösterebilir.']},
+        {title:'Metot kurulumu ve veri kalitesi',text:'Taranacak aralığı analit spektrumu ve mobil faz geçirgenliğine göre belirleyin; spektral bant genişliği ve örnekleme hızını pik genişliğiyle uyumlu seçin. Referans standartla dalga boyu doğruluğu ve hücre performansı uygun bakım/kalifikasyon prosedürleriyle izlenmelidir.',bullets:['Çok yavaş spektral örnekleme dar piklerde tepe şeklini ve spektrum temsilini zayıflatabilir.','Pik saflığı uyarısında sinyal-gürültü oranı, spektral aralık ve pik ayrımını inceleyin.','Dalga boyu kayması şüphesinde doğrulama standardı ve lamba durumunu kontrol edin.']}
+      ],
+      fld: [
+        {title:'Uyarma ve emisyon optiği',text:'Uyarma kaynağı ve monokromatörü analiti seçilen λex dalga boyunda ışınlar. Analit daha uzun dalga boylarında emisyon verir; emisyon optiği λem bölgesini seçerek sinyali algılayıcıya iletir. Çoğu tasarımda uyarma ışığına dik geometri saçılan ışığı azaltır.',bullets:['Uyarma ve emisyon dalga boyları standart spektrumu veya taramayla belirlenir.','PMT düşük ışık düzeylerini algılayabilir; kazanç ve optik hizalama performansı etkiler.','Akış hücresi geometrisi ve hacmi cihaz tasarımına göre seçilir.']},
+        {title:'Sinyal ve floresans davranışı',text:'Floresans şiddeti analit konsantrasyonu ve kuantum verimiyle ilişkilidir; bazı uygulamalarda düşük konsantrasyonlarda UV absorbans ölçümünden daha hassas olabilir. Yanıt her koşulda doğrusal değildir: yüksek absorbans, iç filtre etkisi, self-quenching ve matris söndürmesi doğrusal aralığı daraltabilir. Nicel tayin kalibrasyonla doğrulanır.',bullets:['λex/λem çifti duyarlılık ve girişim seçiciliği açısından optimize edilir.','Oksijen, pH, sıcaklık ve çözücü floresans şiddetini değiştirebilir.','Duyarlılık artışı sabit bir kat sayı değildir; analit ve koşullara göre belirlenir.']},
+        {title:'Analit uygunluğu ve sınırlar',text:'Doğal floresans gösteren bileşiklerde veya floresan türevi oluşturulabilen analitlerde yararlıdır. Floresans vermeyen analitler doğrudan ölçülemez; türevlendirme gerekiyorsa reaksiyon verimi, türev kararlılığı ve blank sinyali metoda dahil edilmelidir.',bullets:['PAH ve bazı vitamin/ilaç bileşikleri doğal floresans gösterebilir; analit bazında doğrulanır.','OPA/FMOC gibi aminoasit türevlendirme kimyaları reaksiyon ve stabilite optimizasyonu gerektirir.','Mobil faz ve reaktif kaynaklı arka plan, fotobozunma ve carryover kontrol edilmelidir.']},
+        {title:'Metot kurulumu ve sorun giderme',text:'Standart üzerinde uyarma/emisyon taraması yapın, hücre ve kazanç ayarını belirleyin, sonra matris blankı ve kalibrasyonla seçiciliği doğrulayın. Kararsız sinyalde ışık kaynağı, hücre kirliliği/kabarcığı, sıcaklık, türev reaksiyon zamanı ve mobil faz arka planını inceleyin.',bullets:['Yarık genişliği sinyal ile spektral seçicilik arasında denge kurar.','Sinyal sönmesinde oksijen, pH/çözücü değişimi, konsantrasyon ve fotobozunmayı kontrol edin.','Türevlendirme sonrası analiz gecikmesi ve türev stabilitesi sabit tutulmalıdır.']}
+      ],
+      rid: [
+        {title:'Referans ve numune hücresi',text:'RID, optik hücredeki numune akışının kırılma indisini referans bölmedeki mobil fazla kıyaslar. Optik tasarıma bağlı olarak kırılma farkı ışık sapması veya şiddet değişimine çevrilir ve diferansiyel sinyal olarak kaydedilir.',bullets:['Referans hücresi içeriği ve purge prosedürü cihaza özgü talimata göre uygulanır.','Sıcaklık dengeli optik blok ve akış hücresi taban çizgisi için kritiktir.','Hücrede kabarcık veya kirlenme gürültü ve sıçramaya neden olabilir.']},
+        {title:'Sinyal ve kromatogram',text:'Analit ile mobil faz arasındaki kırılma indisi farkı sinyal üretir; yanıtın işareti ve büyüklüğü analit, çözücü ve cihaz optiğine bağlıdır. RID çoğunlukla UV soğurması gerektirmeden kromoforsuz bileşik ölçer; ancak duyarlılığı birçok UV dedektöründen düşüktür.',bullets:['Pik yönü pozitif veya negatif olabilir; entegrasyon kuralı tutarlı olmalıdır.','Kalibrasyon yanıtı analit/mobil faz çifti ve sıcaklığa bağlıdır.','Konsantrasyon aralığı, tekrarlanabilirlik ve geri kazanım metot koşulunda doğrulanır.']},
+        {title:'Mobil faz uyumu ve sınırlamalar',text:'Gradyan sırasında mobil faz bileşimi değiştikçe kırılma indisi de değişir; bu değişim taban çizgisi kayması yaratabilir. Bu nedenle RID tipik olarak izokratik analizlerde tercih edilir. Sıcaklık, basınç ve çözücü bileşimi değişimlerine duyarlıdır.',bullets:['İzokratik kompozisyon, degassing ve kararlı akış esastır.','Kolon fırını ve dedektör hücresinin termal dengesi uyumlu olmalıdır.','Back-pressure hücre çalışma sınırlarını aşmadan, üretici talimatına göre ayarlanmalıdır.']},
+        {title:'Dengeleme ve arıza kontrolü',text:'Kolon ve hücreyi gerçek mobil fazla dengeleyin; başlangıç/blank taban çizgisi kararlı hale gelmeden numune çalışmayın. Drift veya gürültüde sıcaklık değişimi, mobil faz karışımının tutarlılığı, degassing, kabarcık, sızıntı ve referans hücre durumu kontrol edilir.',bullets:['Dengeleme süresi cihaz ve koşullara bağlıdır; tek bir süre tüm sistemlere genellenemez.','Sürekli driftte ortam sıcaklığı, çözücü bileşimi ve pompa akış kararlılığını inceleyin.','Pik işareti sorununda blank, standart, entegrasyon kuralı ve hücre durumunu doğrulayın.']}
+      ],
+      elsd: [
+        {title:'Aerosol oluşturma ve buharlaştırma',text:'Kolon elüatı nebulizatör gazıyla damlacıklara dönüştürülür. Buharlaştırıcı bölgede mobil faz ve uçucu katkılar uzaklaştırılır; dedektöre taşınan partikül analit miktarıyla ilişkilidir. Uçucu analitler de kaybolabileceğinden ELSD tüm bileşikler için evrensel değildir.',bullets:['Nebulizasyon gazı ve sıvı akışı cihazın izin verilen aralığında tutulur.','Sıcaklık çözücüyü uzaklaştırmalı, analit kaybı veya bozunmasını önlemelidir.','Damlacık boyutu ve solvent kompozisyonu yanıtı etkileyebilir.']},
+        {title:'Işık saçılım sinyali ve nicel tayin',text:'Kalan analit partikülleri ışığı saçar; algılanan yanıt partikül boyutu, optik özellikler ve kütle yüküne bağlıdır. İlişki çoğu zaman geniş bir aralıkta doğrusal değildir ve analitler arasında yanıt faktörü farklılıkları görülebilir.',bullets:['Yanıt modeli analit ve ayarlara bağlıdır; regresyon modeli deneysel doğrulanmalıdır.','Kalibrasyon eğrisi hedef aralığı kapsamalı; artıklar ve geri hesaplanan standartlar incelenmelidir.','ELSD sinyali bileşik kimliği veya doğrudan molekül kütlesi vermez.']},
+        {title:'Mobil faz ve yöntem sınırları',text:'Kromofor gerektirmemesi ve gradyanla kullanılabilmesi avantajdır; ancak uçucu olmayan tamponlar ve tuzlar kalıntı biriktirerek parçaları kirletebilir. Mobil faz ve analit uçuculuğu, matris ve gradyan kompozisyonu yönteme uygun olmalıdır.',bullets:['Amonyum formiat/asetat ve formik/asetik asit gibi katkılar koşula göre değerlendirilir.','Fosfat gibi uçucu olmayan tuzlar çoğu uygulamada uygun değildir; cihaz ve metot uyumu ayrıca kontrol edilir.','Gradyan kompozisyonu etkileri blank ve standartla incelenmelidir.']},
+        {title:'Optimizasyon ve bakım',text:'Nebulizatör, gaz akışı ve buharlaştırıcı sıcaklığını analit standartlarıyla optimize edin; üretici tarafından önerilmeyen ayarları kullanmayın. Gürültüde gaz beslemesi, tıkanıklık, solvent uyumu ve temizlik; düşük yanıtta analit uçuculuğu, aşırı sıcaklık ve aerosol aktarımı araştırılır.',bullets:['Yüksek arka planda mobil faz saflığı, uçucu olmayan kalıntı ve sistem temizliğini kontrol edin.','Kararsız sinyalde gaz basıncı, nebulizatör, sıvı akışı ve sıcaklık kararlılığını inceleyin.','Bakımda cihazın güvenli sökme ve temizleme talimatını izleyin.']}
+      ],
+      cad: [
+        {title:'Aerosol ve yükleme prensibi',text:'Kolon çıkışı nebulize edilerek aerosol oluşturulur; kurutma/evaporasyon adımı mobil fazı uzaklaştırır. Kalan partiküller korona boşalmasıyla üretilen yüklü gaz iyonlarıyla yüklenir. Partiküller elektrostatik toplayıcıya taşınır ve oluşan akım elektrometreyle ölçülür.',bullets:['Aerosol oluşturma ve mobil faz giderme adımları ELSD ile benzer ön işleme sahiptir.','Yükleme ve toplama geometrisi CAD tasarımına bağlıdır.','Yanıt partikül kütlesinin yanında cihaz ayarları ve analit özelliklerinden etkilenir.']},
+        {title:'Sinyal ve kalibrasyon',text:'Toplanan elektrik yükü konsantrasyonla ilişkilendirilerek kromatogram oluşturulur. CAD, çok sayıda uçucu olmayan analitte kromofordan bağımsız algılama sunar; ancak eşit kütlede tüm analitlere eşit yanıt verdiği varsayılamaz. Doğrusallık ve dinamik aralık üretici verisi ve metot ölçümleriyle değerlendirilmelidir.',bullets:['Kalibrasyon ilgili analit ve beklenen konsantrasyon aralığında yapılır.','Regresyon modeli ve ağırlıklandırma valide edilen metoda göre seçilir.','CAD sinyali kimlik doğrulaması sağlamaz; gerektiğinde ortogonal yöntem gerekir.']},
+        {title:'Uyumluluk ve ELSD’den farkı',text:'CAD kromoforsuz, uçucu olmayan analitlerde ve uygun cihazlarda gradyanla kullanılabilir. Uçucu olmayan tuzlar, kirli numune, uçucu analit kaybı ve mobil faz koşulları yanıtı etkileyebilir. CAD partikül yükünü, ELSD ise saçılan ışığı ölçer; iki dedektörün sinyal ve kalibrasyon davranışı aynı değildir.',bullets:['Uçucu tampon ve katkı seçimi; tuz derişimi, pH ve analit kararlılığıyla birlikte doğrulanır.','Analit veya katkı kurutma adımında uçarsa düşük/olmayan yanıt görülebilir.','Gradyan blankı çalışarak mobil faz kompozisyonu etkisini değerlendirin.']},
+        {title:'Metot kurulumu ve sorun giderme',text:'Uygun mobil fazı seçin, üretici koşullarında sistemi dengeleyin ve blank, standart ile numuneyi karşılaştırın. Nebulizasyon, kurutma ve gaz parametreleri cihaz modeline göre optimize edilir. Arka plan, drift ve carryover için mobil faz, hat temizliği ve gaz besleme kararlılığı kontrol edilir.',bullets:['Bir marka/model ayarlarını başka cihaza doğrudan aktarmayın.','Yüksek arka plan veya driftte kontaminasyon, karışım ve ortam koşullarını inceleyin.','Düşük yanıtta analit uçuculuğu/kararlılığı, aerosol aktarımı ve standart hazırlığını doğrulayın.']}
+      ],
+      ms: [
+        {title:'İyon kaynağı ve LC arayüzü',text:'LC çıkışı ESI veya APCI gibi atmosferik basınç iyon kaynağına aktarılır. ESI yüklü damlacıkların desolvasyonu ve iyon oluşumuyla, APCI ise nebulizasyon sonrası gaz fazında korona ile iyonlaşmayla çalışır. İyonlar vakum arayüzünden kütle analizörüne taşınır.',bullets:['ESI sıklıkla polar/iyonlaşabilir analitlerde, APCI daha az polar ve uçucu analitlerde değerlendirilir.','Kaynak tipi ve akış uyumu cihaz geometrisine göre belirlenir.','Pozitif/negatif iyon modu analit pKa, adduct ve kaynak koşullarıyla seçilir.']},
+        {title:'MS ve MS/MS sinyali',text:'Kütle analizörü iyonları m/z oranına göre ayırır. Üçlü kuadrupol MS/MS’de Q1 öncü iyonu seçer, q2 çarpışma hücresinde parçalanma oluşturur ve Q3 ürün iyonunu seçer; MRM geçişleri hedefli nicel tayinde kullanılır.',bullets:['Öncü/ürün iyonu geçişi ve çarpışma enerjisi standartla optimize edilir.','SIM, tam tarama ve MRM farklı seçicilik ve veri kapsamı sağlar.','Adduct, izotop örüntüsü ve in-source fragmentasyonu yanlış atamayı etkileyebilir.']},
+        {title:'Mobil faz ve matris etkisi',text:'İyonlaşma verimi analit, kaynak ve matrikse bağlıdır; ko-elüe bileşenler iyon baskılanması veya artışına yol açabilir. Uçucu olmayan tuzlar ve iyon eşleyiciler kaynağı kirletebilir. Uygun akış aralığı kaynak tasarımı ve konfigürasyonuna göre belirlenmelidir.',bullets:['Uçucu amonyum formiat/asetat gibi katkıları analit ve kaynak koşuluna göre değerlendirin.','Fosfat, sülfat ve SDS gibi uçucu olmayan bileşenlerden kaçının.','Matriks etkisini iç standart, matriks eşlemeli kalibrasyon veya uygun deneyle değerlendirin.']},
+        {title:'Metot geliştirme ve arıza bulma',text:'Standartla iyon modu, prekürsör/ürün iyonu, kaynak parametreleri ve kalibrasyon aralığını optimize edin. Sinyal düşüşü veya değişkenliğinde numune hazırlığı, iyon baskılanması, kaynak kirliliği, gaz/ısı, akış ve cihaz kalibrasyonu incelenir.',bullets:['Dwell time ve çevrim süresini pik başına yeterli veri noktası sağlayacak biçimde dengeleyin.','Taşıma ve carryover için blank ve iğne yıkama koşullarını kontrol edin.','Nicel yöntemde QC, iç standart ve matriks etkisi izleme tasarımı protokole göre yapılır.']}
+      ],
+      ecd: [
+        {title:'Üç elektrotlu hücre',text:'Çalışma elektrodu analit oksidasyonu/indirgenmesinin gerçekleştiği yüzeydir; referans elektrot potansiyeli sabitler ve karşıt elektrot akım devresini tamamlar. Uygulama ve cihaz tasarımına göre cam karbon, altın veya platin gibi materyaller kullanılabilir.',bullets:['Potansiyel referans elektrota göre tanımlanır ve elektrot sistemine özgüdür.','Akış hücresi, elektrot yüzey alanı ve geometrisi yanıtı etkiler.','Hücrede kabarcık veya yüzey birikmesi taban çizgisini bozabilir.']},
+        {title:'Amperometrik ve kulometrik sinyal',text:'Belirlenen potansiyelde elektroaktif analit elektron alışverişi yapar ve oluşan akım analit akışıyla ilişkilidir. Amperometrik sistem seçilen potansiyelde akımı izler; kulometrik hücreler uygun tasarım ve koşullarda analitin daha büyük bir bölümünü toplar. Duyarlılık ve doğrusal aralık uygulamayla doğrulanır.',bullets:['Akım yalnızca elektrokimyasal olarak etkin bileşik ve uygun potansiyelde oluşur.','Hidrodinamik voltamogram çalışma potansiyelini seçmeye yardımcı olur.','Elektrot yüzeyi, akış, pH ve oksijen kararlılığı etkileyebilir.']},
+        {title:'Uygunluk ve sınırlamalar',text:'Katekolamin, fenol, tiyol ve bazı vitamin/ilaç gibi elektroaktif bileşiklerde seçici tayin sağlayabilir. Birlikte elüe olan elektroaktif türler girişim yaratabilir. Elektrot pasivasyonu, yüzey kirlenmesi ve referans potansiyeli kayması nicel doğruluğu etkiler.',bullets:['Seçicilik ve tayin sınırı analit, hücre, gürültü ve metoda bağlıdır; sabit bir değer genellenemez.','Türevlendirme, elektrot materyali ve pH yanıtı değiştirebilir.','Elektrokimyasal akım dedektörü ile iletkenlik dedektörü farklı ölçüm prensipleridir.']},
+        {title:'Metot kurulumu ve bakım',text:'Çalışma potansiyelini analit standartlarıyla tarayın; mobil faz pH/iyonik bileşimini ve referans elektrot koşullarını metotta sabitleyin. Sinyal düşüşü veya driftte elektrot pasivasyonu, hücre kabarcığı, referans elektrot ve mobil faz kontaminasyonu araştırılır.',bullets:['Elektrot temizleme/yenileme yöntemi ve sıklığı üretici prosedürüne göre belirlenir.','Blank akımı ve standart yanıtını çalışma öncesi/sonrası izleyin.','Düşük/kararsız sinyalde potansiyel, hücre, yüzey temizliği ve mobil fazı kontrol edin.']}
+      ]
+    };
+    modules.forEach(module => {
+      if (detectorDetails[module.id]) module.details = detectorDetails[module.id];
+    });
+    const tabs = ['Çalışma Prensibi','Sinyal ve Performans','Uyumluluk & Sınırlamalar','Metot Kurulumu & Arıza'];
 
     const grid = document.getElementById('modules');
     function renderCards(list) {
@@ -1214,14 +1283,16 @@
     const tabContainer = document.getElementById('tabs');
     const tabBody = document.getElementById('tabBody');
     function schematic(id) {
-      const colors = {uv:'#60a5fa', fld:'#c084fc', rid:'#fb7185', el:'#22d3ee', ms:'#a78bfa', ecd:'#34d399', system:'#60a5fa', wizard:'#60a5fa'};
+      const colors = {uv:'#60a5fa', pda:'#38bdf8', fld:'#c084fc', rid:'#fb7185', el:'#22d3ee', cad:'#2dd4bf', ms:'#a78bfa', ecd:'#34d399', system:'#60a5fa', wizard:'#60a5fa'};
       const c = colors[id] || '#60a5fa';
       const stages = {
         system:['Rezervuar','Pompa','Kolon','Dedektör'],
-        uv:['D₂ / W','Kolimatör','Akış Hücresi','PDA Dizisi'],
+        uv:['D₂ / W','Dalga Boyu Seçimi','Akış Hücresi','Fotodedektör'],
+        pda:['Geniş Bant','Akış Hücresi','Izgara','Diyot Dizisi'],
         fld:['Xenon','Eksitasyon','Akış Hücresi','PMT @ 90°'],
         rid:['Tungsten','Çift Hücre','Sapma','Fotodiyot'],
-        el:['LC Çıkışı','Nebulizatör','Drift Tube','Saçılım / CAD'],
+        el:['LC Çıkışı','Nebulizatör','Buharlaştırıcı','Saçılan Işık'],
+        cad:['LC Çıkışı','Nebulizatör','Buharlaştırıcı','Korona / Akım'],
         ms:['LC Çıkışı','ESI / APCI','Q1 · q2 · Q3','İyon Dedektör'],
         ecd:['Kolon Çıkışı','Çalışma Elektrodu','Referans','Karşıt Elektrot'],
         wizard:['Analit','Mobil Faz','Hassasiyet','Dedektör']
